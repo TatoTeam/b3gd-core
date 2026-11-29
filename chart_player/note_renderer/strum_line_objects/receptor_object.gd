@@ -44,3 +44,5 @@ func update_notes() -> void:
 		note_object.update_note()
 		if note_object.note.note_state == Note.NoteState.NOTE_COMPLETE:
 			note_object.queue_free()
+		if note_object.note.note_state == Note.NoteState.NOTE_MISSED:
+			note_object.queue_free()

@@ -1,9 +1,8 @@
 extends MeshInstance3D
 
-const WIDTH := 0.3
-const TAIL_QUALITY: float = 4.0
-
-@export var tail_material: Material
+@export var width := 0.3
+@export var hold_points_per_second := 12.0
+@export var hold_material: Material
 @export var rotate_towards_next_sample := true
 
 var immediate_mesh: ImmediateMesh
@@ -28,12 +27,10 @@ func _on_note_updated() -> void:
 	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
 	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
 	
+	var quality: int = max(ceil(note.length * hold_points_per_second), 2)
+	var step := 1.0 / (quality - 1.0)
 	
-	# TODO: maybe remove scroll speed here idk
-	var quality: int = max(ceil(note.length * ChartPlayer.instance.chart.scroll_speed * TAIL_QUALITY), 2)
-	var step := 1.0 / quality
-	
-	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, tail_material)
+	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, hold_material)
 	
 	var last_left: Vector3
 	var last_right: Vector3
@@ -67,31 +64,28 @@ func _on_note_updated() -> void:
 		# var transform_rotation := sample_transform.basis.get_euler()
 		var transform_scale := sample_transform.basis.get_scale()
 		
-		var width := WIDTH * transform_scale.x
+		var width_transformed := width * transform_scale.x
 		
 		var perpendicular := Vector3.RIGHT
 		
 		if rotate_towards_next_sample && i - 1 < 0:
 			var next_position := samples[i - 1].transform.origin
-			
 			var direction := (next_position - transform_position).normalized()
 			perpendicular = Vector3(-direction.y, direction.x, 0)
-			
 		
-		var left := transform_position - perpendicular * width
-		var right := transform_position + perpendicular * width
+		var left := transform_position - perpendicular * width_transformed
+		var right := transform_position + perpendicular * width_transformed
 		
 		var uv_left := Vector2(0, 0)
 		var uv_right := Vector2(0, 0)
 		
 		if has_last:
-			_add_vertex(immediate_mesh, last_left,  Vector3(1,0,0), last_uv_left)
-			_add_vertex(immediate_mesh, last_right, Vector3(1,0,0), last_uv_right)
-			_add_vertex(immediate_mesh, left,       Vector3(1,0,0), uv_left)
-		
-			_add_vertex(immediate_mesh, left,       Vector3(1,0,0), uv_left)
-			_add_vertex(immediate_mesh, last_right, Vector3(1,0,0), last_uv_right)
-			_add_vertex(immediate_mesh, right,      Vector3(1,0,0), uv_right)
+			_add_vertex(immediate_mesh, last_left,  Vector3(1, 0, 0), last_uv_left)
+			_add_vertex(immediate_mesh, last_right, Vector3(1, 0, 0), last_uv_right)
+			_add_vertex(immediate_mesh, left,       Vector3(1, 0, 0), uv_left)
+			_add_vertex(immediate_mesh, left,       Vector3(1, 0, 0), uv_left)
+			_add_vertex(immediate_mesh, last_right, Vector3(1, 0, 0), last_uv_right)
+			_add_vertex(immediate_mesh, right,      Vector3(1, 0, 0), uv_right)
 		
 		last_left = left
 		last_right = right
@@ -100,7 +94,6 @@ func _on_note_updated() -> void:
 		has_last = true
 		
 	immediate_mesh.surface_end()
-
 
 func _add_vertex(p_mesh: ImmediateMesh, pos: Vector3, normal: Vector3, uv: Vector2) -> void:
 	p_mesh.surface_set_normal(normal)

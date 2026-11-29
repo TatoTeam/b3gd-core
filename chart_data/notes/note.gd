@@ -1,16 +1,12 @@
 class_name Note extends TimelinePoint
 
-# Needed for chart data
-## The length of the note, if zero this is not a hold note. 
 @export_range(0.0, 1.0, 0.0, "or_greater") var length:float = 0
 
 var length_taken:float = 0
 
 var parent: Receptor:
-	get():
-		return _parent.get_ref() if _parent else null
-	set(value):
-		_parent = weakref(value) if value else null
+	get(): return _parent.get_ref() if _parent else null
+	set(value): _parent = weakref(value) if value else null
 
 var _parent: WeakRef
 
@@ -24,45 +20,39 @@ enum NoteState {
 }
 
 var just_pressed: bool:
-	get():
-		return Input.is_action_just_pressed(parent.action)
+	get(): return Input.is_action_just_pressed(parent.action)
 
 var held: bool:
-	get():
-		return Input.is_action_pressed(parent.action)
-
-var just_released: bool:
-	get():
-		return Input.is_action_just_released(parent.action)
+	get(): return Input.is_action_pressed(parent.action)
 
 var note_distance: float:
-	get():
-		return time - SongAudioPlayer.instance.song_position_seconds
+	get(): return time - SongAudioPlayer.instance.song_position_seconds
 
-var in_range: bool:
-	get():
-		if past_range:
-			return false
-		return note_distance < NoteInputHandler.instance.hit_window
+func note_input_update() -> bool: # Returns true if the input was used, otherwise false
+	return cpu_input_check() if parent.parent.cpu else player_input_check()
 
-var past_range: bool:
-	get():
-		return note_distance < -NoteInputHandler.instance.hit_window
+func cpu_input_check() -> bool:
+	if note_distance < 0:
+		return press_note()
+	return false
 
-func note_input_update() -> void:
-	if in_range:
-		var pressed = just_pressed
-		if note_state == NoteState.NOTE_STARTED:
-			pressed = held
-		
-		if pressed:
-			if length > 0:
-				press_hold()
-			if length <= 0:
-				finish_note()
-	elif past_range:
-		print("missed ", time)
+func player_input_check() -> bool:
+	if note_distance < -NoteInputHandler.instance.hit_window:
 		miss_note()
+		return false
+	
+	if note_distance < NoteInputHandler.instance.hit_window:
+		if held if note_state == NoteState.NOTE_STARTED else just_pressed:
+			return press_note()
+	
+	return false
+
+func press_note() -> bool:
+	if length > 0:
+		press_hold()
+	if length <= 0:
+		finish_note()
+	return true
 
 func press_hold() -> void:
 	if note_state == NoteState.NOTE_ACTIVE:
@@ -72,13 +62,19 @@ func press_hold() -> void:
 	time -= current_note_distance
 	length += current_note_distance
 	length_taken -= current_note_distance
+	
+	parent.update_last_press(self, false, false)
 
 func finish_note() -> void:
 	note_state = NoteState.NOTE_COMPLETE
+	
+	parent.update_last_press(self, false, false)
+	
 	parent.active_note_id += 1
 
 func miss_note() -> void:
 	note_state = NoteState.NOTE_MISSED
+	parent.active_note_missed.emit()
 	parent.active_note_id += 1
 
 const QUANT_LIST := [48, 24, 16, 12, 8, 6, 4, 3]

@@ -10,6 +10,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_gn1pl"]
 size = Vector3(0.47094727, 2.210083, 0.001)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gn1pl"]
+
 [node name="Note" type="Node3D" unique_id=1931072008]
 script = ExtResource("1_vbh25")
 
@@ -35,13 +37,14 @@ hframes = 11
 vframes = 3
 frame = 2
 
-[node name="Tail" type="MeshInstance3D" parent="." unique_id=914824274]
+[node name="Hold" type="MeshInstance3D" parent="." unique_id=914824274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1102905, 0)
 top_level = true
 material_override = ExtResource("5_gn1pl")
 mesh = SubResource("BoxMesh_gn1pl")
 script = ExtResource("5_1idkn")
-tail_material = ExtResource("5_gn1pl")
+hold_points_per_second = 1.0
+hold_material = SubResource("StandardMaterial3D_gn1pl")
 
 [connection signal="note_updated" from="." to="QuantFrameSetter" method="_on_note_note_updated"]
-[connection signal="note_updated" from="." to="Tail" method="_on_note_updated"]
+[connection signal="note_updated" from="." to="Hold" method="_on_note_updated"]

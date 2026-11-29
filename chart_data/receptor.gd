@@ -15,6 +15,10 @@ var parent: StrumLine:
 
 var _parent: WeakRef
 
+signal last_press_updated
+@warning_ignore("unused_signal")
+signal active_note_missed
+
 class ReceptorInput extends RefCounted:
 	## The time the input occured. Used for rendering
 	var input_time: float = -1000.0
@@ -36,6 +40,13 @@ var active_note: Note:
 		if active_note_id >= notes.size():
 			return null
 		return notes[active_note_id]
+
+func update_last_press(note: Note, dummy: bool, ignore_draw: bool):
+	last_press.input_time = SongAudioPlayer.instance.song_position_seconds
+	last_press.note = note
+	last_press.dummy = dummy
+	last_press.ignore_draw = ignore_draw
+	last_press_updated.emit()
 
 func sort_notes():
 	for note in notes:
