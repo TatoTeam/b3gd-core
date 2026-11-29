@@ -6,10 +6,6 @@ class_name Note extends TimelinePoint
 
 var length_taken:float = 0
 
-# Needed for runtime data
-## Used to check if the hold has begun. Used for rendering and input.
-## I'm fine with this being in chart data as it is a single bool
-
 enum NoteState {
 	NOTE_ACTIVE,
 	NOTE_STARTED,
@@ -26,14 +22,6 @@ var parent: Receptor:
 		_parent = weakref(value) if value else null
 
 var _parent: WeakRef
-
-# If note functions return false, the default behaviour will be ignored.
-func note_hit() -> bool:
-	return true
-
-# If note functions return false, the default behaviour will be ignored.
-func note_miss() -> bool:
-	return true
 
 static func get_quant_id(note_time: float) -> int:
 	return get_quant_id_from_beat(SongAudioPlayer.instance.get_beat_from_seconds(note_time))

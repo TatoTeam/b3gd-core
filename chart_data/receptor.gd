@@ -26,6 +26,13 @@ class ReceptorInput extends RefCounted:
 
 var last_press:ReceptorInput = ReceptorInput.new()
 var active_note_id: int = -1
+var active_note: Note:
+	get():
+		if active_note_id < 0:
+			return null
+		if active_note_id >= notes.size():
+			return null
+		return notes[active_note_id]
 
 func sort_notes():
 	for note in notes:

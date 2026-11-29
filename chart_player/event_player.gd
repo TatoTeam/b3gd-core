@@ -9,8 +9,7 @@ var last_played_event: int = -1
 var _events_initialized: bool = false
 var events:Array[Event]
 
-@export_group("Node References")
-@export var song_audio_player: Node
+@onready var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance
 
 var code_event_functions: Dictionary[String, Array] = {}
 

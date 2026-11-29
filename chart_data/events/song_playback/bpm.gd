@@ -3,6 +3,12 @@ class_name EventBPMChange extends Event
 
 @export_range(1.0, 300.0, 0.0, "or_greater") var bpm: float = 120
 
+var bps: float:
+	get():
+		return bpm / 60.0
+	set(value):
+		bpm = value * 60.0
+
 func init():
 	SongAudioPlayer.instance.bpm_events.append(self)
 

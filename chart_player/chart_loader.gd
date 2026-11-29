@@ -85,9 +85,6 @@ func load_notes(ignore_past_notes: bool = false):
 	
 	note_manager.strum_lines = chart_player.chart.strum_lines
 	
-	for strum_line in note_manager.strum_lines:
-		strum_line.function = [note_manager.player_receptor_input, note_manager.cpu_receptor_input][int(strum_line.cpu)]
-	
 	if ignore_past_notes:
 		ignore_past_notes()
 	

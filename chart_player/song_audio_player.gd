@@ -61,36 +61,47 @@ var bpm_start_second:
 var song_position_beats:
 	get():
 		var beat_since_beat_start = (bpm / 60) * (song_position_seconds - bpm_start_second)
-		return beat_since_beat_start + get_beat_carry(bpm_events_index)
+		return beat_since_beat_start + get_beat_of_bpm_change(bpm_events_index)
 
 @onready var output_latency = AudioServer.get_output_latency()
 @onready var scrub_timer = Timer.new()
 
-func get_beat_carry(bpm_index: int):
+func get_beat_of_bpm_change(bpm_index: int):
 	var add_beat = 0
-	var last_data = [0, 0]
+	var last_data: EventBPMChange = EventBPMChange.new()
+	last_data.bpm = 0
+	
 	for i in range(bpm_index + 1):
-		add_beat += (last_data[1] / 60.0) * (bpm_events[i].time - last_data[0])
-		last_data = [bpm_events[i].time, bpm_events[i].bpm]
+		add_beat += last_data.bps * (bpm_events[i].time - last_data.time)
+		last_data = bpm_events[i]
+	
 	return add_beat
 
 func get_seconds_from_beat(beat: float):
-	var bpm_event = {"event": bpm_events[0], "carry": get_beat_carry(0)}
+	var current_bpm_idx = 0
+	var current_bpm = bpm_events[0]
+	
 	for i in range(bpm_events.size()):
-		if get_beat_carry(i) <= beat:
-			bpm_event.event = bpm_events[i]
-			bpm_event.carry = get_beat_carry(i)
-	return ((beat - bpm_event.carry) / (bpm_event.event.bpm / 60)) + bpm_event.event.time
+		if get_beat_of_bpm_change(i) > beat:
+			break
+		current_bpm = bpm_events[i]
+	
+	var beats_since_bpm_change = (beat - get_beat_of_bpm_change(current_bpm_idx))
+	var seconds_since_bpm_change = (beats_since_bpm_change / current_bpm.bps)
+	return seconds_since_bpm_change + current_bpm.time
 
 func get_beat_from_seconds(seconds: float):
 	var last_bpm_index = 0
+	
 	while last_bpm_index < bpm_events.size():
 		if bpm_events[last_bpm_index].time >= seconds:
 			break
 		last_bpm_index += 1
 	last_bpm_index = max(0, last_bpm_index - 1)
+	
 	var bpm_event = bpm_events[last_bpm_index]
-	return get_beat_carry(last_bpm_index) + ((seconds - bpm_event.time) * (bpm_event.bpm / 60))
+	var beats_since_bpm_change = ((seconds - bpm_event.time) * bpm_event.bps)
+	return get_beat_of_bpm_change(last_bpm_index) + beats_since_bpm_change
 
 func _init() -> void:
 	instance = self
