@@ -45,6 +45,8 @@ var _last_note_id: int
 func _process(_delta: float) -> void:
 	for strum_line_id in range(note_manager.strum_lines.size()):
 		for receptor_id in note_manager.strum_lines[strum_line_id].receptors.size():
+			if receptor_id >= hit_note_ids[strum_line_id].size():
+				init_hit_notes()
 			_last_note_id = hit_note_ids[strum_line_id][receptor_id]
 			handle_note(strum_line_id, receptor_id)
 

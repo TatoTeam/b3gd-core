@@ -3,7 +3,7 @@ class_name EditorNote
 
 const NOTES: CompressedTexture2D = preload("uid://bdkks2vfqiwwd")
 
-static var note_texture_arrays = preload("res://b3gd/multikey.json").data
+static var note_texture_arrays = preload("res://b3gd/key_layouts.json").data
 
 var note: Note
 var receptor: Receptor

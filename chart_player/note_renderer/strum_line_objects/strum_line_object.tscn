@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cnor13p10kl3y"]
+
+[ext_resource type="Script" uid="uid://blcs3v2qym74p" path="res://b3gd/chart_player/note_renderer/strum_line_objects/strum_line_object.gd" id="1_65udj"]
+[ext_resource type="PackedScene" uid="uid://bqbh4xg126oab" path="res://b3gd/chart_player/note_renderer/strum_line_objects/receptor_object.tscn" id="2_fb41v"]
+
+[node name="StrumLine" type="Node3D" unique_id=1622409965]
+script = ExtResource("1_65udj")
+receptor_object_scene = ExtResource("2_fb41v")
+strum_line_idx = 1

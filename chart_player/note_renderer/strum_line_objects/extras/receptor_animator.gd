@@ -1,31 +1,11 @@
-extends Node3D
-class_name ReceptorObject
+extends Node
 
-@export var note_object_scene:PackedScene
-@export var receptor_index = 0
+@export var animation_player: AnimationPlayer
 
-@onready var animation_player = $AnimationPlayer
-@onready var notes = $Notes
-
-var receptor: Receptor
-
-func init_notes() -> void:
-	notes.rotation = -rotation
-	
-	for old_note_object in notes.get_children():
-		notes.remove_child(old_note_object)
-		old_note_object.queue_free()
-	for note in receptor.notes:
-		var note_object: NoteObject = note_object_scene.instantiate()
-		note_object.note_direction = rotation_degrees.z
-		note_object.note = note
-		notes.add_child(note_object)
-	
-	update_notes()
+@onready var receptor: Receptor
 
 func _process(_delta: float) -> void:
 	update_receptor()
-	update_notes()
 
 func update_receptor():
 	if receptor == null or receptor.last_press == null: 
@@ -50,12 +30,6 @@ func update_receptor():
 		else:
 			play_animation_at("hit_hold", receptor.last_press.note.length_taken)
 
-func update_notes() -> void:
-	for note_object:NoteObject in notes.get_children():
-		note_object.update_note()
-		if note_object.note.note_state == Note.NoteState.NOTE_COMPLETE:
-			note_object.queue_free()
-
 func play_animation_at(anim_name: String, at: float, force_disable_loop: bool = false):
 	var processed_time = at
 	
@@ -75,3 +49,7 @@ func looped_animation_time(anim_name: String, at: float) -> float:
 			return fmod(at - loop_start, loop_end - loop_start) + loop_start
 	
 	return min(at, animation.length)
+
+
+func _on_receptor_initialised() -> void:
+	receptor = get_parent().receptor

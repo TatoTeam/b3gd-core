@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bqbh4xg126oab"]
 
-[ext_resource type="Script" uid="uid://dg7tlbdls4qtb" path="res://b3gd/chart_player/note_renderers/node_system/receptor_object.gd" id="1_4de54"]
-[ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskin.png" id="2_m0cn0"]
+[ext_resource type="Script" uid="uid://dg7tlbdls4qtb" path="res://b3gd/chart_player/note_renderer/strum_line_objects/receptor_object.gd" id="1_ljh0l"]
+[ext_resource type="PackedScene" uid="uid://yun2cik2wu08" path="res://b3gd/chart_player/note_renderer/strum_line_objects/note_object.tscn" id="2_wpwrk"]
+[ext_resource type="Script" uid="uid://kr246u67y4y" path="res://b3gd/chart_player/note_renderer/strum_line_objects/extras/receptor_animator.gd" id="3_ljh0l"]
+[ext_resource type="Script" uid="uid://bw443scubei54" path="res://b3gd/chart_player/note_renderer/strum_line_objects/extras/column_display_setter.gd" id="4_ljh0l"]
+[ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskin.png" id="5_gv560"]
 
 [sub_resource type="Animation" id="Animation_wento"]
 length = 0.001
@@ -318,13 +321,25 @@ _data = {
 }
 
 [node name="Receptor" type="Node3D" unique_id=1646216793]
-script = ExtResource("1_4de54")
+script = ExtResource("1_ljh0l")
+note_object_scene = ExtResource("2_wpwrk")
+
+[node name="ReceptorAnimator" type="Node" parent="." unique_id=460716470 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("3_ljh0l")
+animation_player = NodePath("../AnimationPlayer")
+
+[node name="ColumnDisplayRotation" type="Node" parent="." unique_id=1959879589 node_paths=PackedStringArray("nodes_to_rotate")]
+script = ExtResource("4_ljh0l")
+column_layouts = Dictionary[int, PackedFloat32Array]({
+4: PackedFloat32Array(0, 90, -90, 180)
+})
+nodes_to_rotate = [NodePath("../Receptor"), NodePath("../ReceptorGlow")]
 
 [node name="Receptor" type="Sprite3D" parent="." unique_id=495587055]
 modulate = Color(0.6875, 0.6875, 0.6875, 1)
 alpha_cut = 2
 texture_filter = 0
-texture = ExtResource("2_m0cn0")
+texture = ExtResource("5_gv560")
 hframes = 11
 vframes = 3
 
@@ -334,7 +349,7 @@ visible = false
 modulate = Color(1, 1, 1, 0)
 alpha_cut = 2
 texture_filter = 0
-texture = ExtResource("2_m0cn0")
+texture = ExtResource("5_gv560")
 hframes = 11
 vframes = 3
 frame = 1
@@ -344,3 +359,5 @@ frame = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=521328313]
 libraries/ = SubResource("AnimationLibrary_yao2k")
 autoplay = &"idle"
+
+[connection signal="initialised" from="." to="ReceptorAnimator" method="_on_receptor_initialised"]
