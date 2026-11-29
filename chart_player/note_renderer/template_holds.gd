@@ -22,6 +22,7 @@ func _on_note_updated() -> void:
 	)
 	var hold_info := NoteSampler.instance.sample_point(sample_input_data)
 	global_transform = hold_info.transform
-	look_at(get_parent().global_position, Vector3(1, 0, 0))
+	if global_position != get_parent().global_position:
+		look_at(get_parent().global_position, Vector3(1, 0, 0))
 	var distance = global_position.distance_to(get_parent().global_position)
 	hold_join.scale.y = distance * 3.125

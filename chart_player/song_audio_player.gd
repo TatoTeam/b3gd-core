@@ -68,8 +68,7 @@ var song_position_beats:
 
 func get_beat_of_bpm_change(bpm_index: int):
 	var add_beat = 0
-	var last_data: EventBPMChange = EventBPMChange.new()
-	last_data.bpm = 0
+	var last_data: EventBPMChange = bpm_events[0]
 	
 	for i in range(bpm_index + 1):
 		add_beat += last_data.bps * (bpm_events[i].time - last_data.time)
@@ -84,10 +83,11 @@ func get_seconds_from_beat(beat: float):
 	for i in range(bpm_events.size()):
 		if get_beat_of_bpm_change(i) > beat:
 			break
+		current_bpm_idx = i
 		current_bpm = bpm_events[i]
 	
-	var beats_since_bpm_change = (beat - get_beat_of_bpm_change(current_bpm_idx))
-	var seconds_since_bpm_change = (beats_since_bpm_change / current_bpm.bps)
+	var beats_since_bpm_change = beat - get_beat_of_bpm_change(current_bpm_idx)
+	var seconds_since_bpm_change = beats_since_bpm_change / current_bpm.bps
 	return seconds_since_bpm_change + current_bpm.time
 
 func get_beat_from_seconds(seconds: float):
@@ -100,7 +100,7 @@ func get_beat_from_seconds(seconds: float):
 	last_bpm_index = max(0, last_bpm_index - 1)
 	
 	var bpm_event = bpm_events[last_bpm_index]
-	var beats_since_bpm_change = ((seconds - bpm_event.time) * bpm_event.bps)
+	var beats_since_bpm_change = (seconds - bpm_event.time) * bpm_event.bps
 	return get_beat_of_bpm_change(last_bpm_index) + beats_since_bpm_change
 
 func _init() -> void:
