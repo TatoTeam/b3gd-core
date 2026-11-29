@@ -3,12 +3,12 @@ class_name NoteObject extends Node3D
 var note: Note
 
 @onready var note_sprite = $Note
+@onready var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
+@onready var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
 
 signal note_updated
 
 func update_note() -> void:
-	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
-	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
 	var sample_input_data = NoteSampler.SampleInputData.new(
 		note, 
 		NoteSampler.SampleInputData.SampleType.NOTE,
