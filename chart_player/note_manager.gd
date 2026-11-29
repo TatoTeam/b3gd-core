@@ -7,11 +7,10 @@ signal note_miss(strum_line_id: int, receptor_id: int, note: Note)
 
 ## Hit window in seconds. Spans both sides. 
 ## (e.g. a hit window of 0.2 means 0.1 seconds before and after.)
-@export var hit_window = 0.2
-@export var hold_end_window = 0.12
 
-@export var chart_loader: ChartLoader = ChartLoader.instance
-@export var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance
+@export var hit_window = 0.2
+@onready var chart_loader: ChartLoader = ChartLoader.instance
+@onready var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance
 
 var strum_lines: Array[StrumLine] = []
 

@@ -25,10 +25,8 @@ script = ExtResource("3_v3b1e")
 [node name="SongAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1704886237]
 script = ExtResource("3_my5jg")
 
-[node name="NoteInputHandler" type="Node" parent="." unique_id=1686211870 node_paths=PackedStringArray("chart_loader", "song_audio_player")]
+[node name="NoteInputHandler" type="Node" parent="." unique_id=1686211870]
 script = ExtResource("4_t3y1r")
-chart_loader = NodePath("../ChartLoader")
-song_audio_player = NodePath("../SongAudioPlayer")
 
 [node name="StatusHandler" type="Node" parent="." unique_id=1058364644]
 
