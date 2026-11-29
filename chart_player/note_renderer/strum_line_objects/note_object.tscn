@@ -43,7 +43,6 @@ top_level = true
 material_override = ExtResource("5_gn1pl")
 mesh = SubResource("BoxMesh_gn1pl")
 script = ExtResource("5_1idkn")
-hold_points_per_second = 1.0
 hold_material = SubResource("StandardMaterial3D_gn1pl")
 
 [connection signal="note_updated" from="." to="QuantFrameSetter" method="_on_note_note_updated"]

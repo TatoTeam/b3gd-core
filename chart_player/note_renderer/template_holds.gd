@@ -1,7 +1,7 @@
 extends MeshInstance3D
 
 @export var width := 0.3
-@export var hold_points_per_second := 12.0
+@export var hold_points_per_second := 16.0
 @export var hold_material: Material
 @export var rotate_towards_next_sample := true
 
@@ -61,14 +61,13 @@ func _on_note_updated() -> void:
 		var sample_transform := hold_info.transform
 		
 		var transform_position := sample_transform.origin
-		# var transform_rotation := sample_transform.basis.get_euler()
 		var transform_scale := sample_transform.basis.get_scale()
 		
 		var width_transformed := width * transform_scale.x
 		
 		var perpendicular := Vector3.RIGHT
 		
-		if rotate_towards_next_sample && i - 1 < 0:
+		if rotate_towards_next_sample and i - 1 < 0:
 			var next_position := samples[i - 1].transform.origin
 			var direction := (next_position - transform_position).normalized()
 			perpendicular = Vector3(-direction.y, direction.x, 0)
