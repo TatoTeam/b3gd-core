@@ -17,11 +17,11 @@ const impacts = [
 	NoteSampler.SampleInputData.SampleType.RECEPTOR,
 ]
 
-func modifier(sample_input_data: NoteSampler.SampleInputData) -> NoteSampler.SampleOutputData:
+func modifier(last_output: NoteSampler.SampleOutputData, sample_input_data: NoteSampler.SampleInputData) -> NoteSampler.SampleOutputData:
 	if !sample_input_data.sample_type in impacts:
-		return sample_input_data.last_output
+		return last_output
 	
-	var new_output = sample_input_data.last_output
+	var new_output = last_output
 	var strum_line_offset = strum_line_offsets[sample_input_data.strum_line_owner_id]
 	
 	var strum_line_position = NoteSampler.instance.camera_view_size * (strum_line_offset - Vector2(0.5, 0.5))

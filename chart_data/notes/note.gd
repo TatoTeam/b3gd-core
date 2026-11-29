@@ -34,3 +34,26 @@ static func get_quant_id_from_beat(note_beat: float) -> int:
 
 static func get_quant_id(note_time: float) -> int:
 	return get_quant_id_from_beat(SongAudioPlayer.instance.get_beat_from_seconds(note_time))
+
+var receptor_key = "receptor_0"
+
+var just_pressed:
+	get():
+		return Input.is_action_just_pressed(receptor_key)
+
+var receptor_held:
+	get():
+		return Input.is_action_pressed(receptor_key)
+
+var just_released:
+	get():
+		return Input.is_action_just_released(receptor_key)
+
+var in_range:
+	get():
+		var note_distance = time - SongAudioPlayer.instance.song_position_seconds
+		return note_distance < NoteInputHandler.instance.hit_window
+
+func note_input_update() -> void:
+	if just_pressed and in_range:
+		note_state = NoteState.NOTE_COMPLETE

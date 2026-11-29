@@ -15,7 +15,6 @@ class SampleInputData:
 	}
 	var ref: Resource
 	
-	var last_output: SampleOutputData = SampleOutputData.new()
 	var sample_type: SampleType
 	var strum_line_owner_id: int = -1
 	var column: int = -1
@@ -41,6 +40,5 @@ func _init() -> void:
 func sample_point(sample_input_data: SampleInputData) -> SampleOutputData:
 	var output := SampleOutputData.new()
 	for modifier in modifiers:
-		output = modifier.call(sample_input_data)
-		sample_input_data.last_output = output
+		output = modifier.call(output, sample_input_data)
 	return output

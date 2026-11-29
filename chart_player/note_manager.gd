@@ -19,11 +19,8 @@ func _init():
 
 func _process(_delta: float) -> void:
 	for strum_line in strum_lines:
-		for column in strum_line.receptors:
-			pass
-
-func receptor_input(receptor):
-	pass
+		for receptor in strum_line.receptors:
+			receptor.active_note.note_input_update()
 
 func mute_strumline(strum_line_id, mute):
 	var vocal_layer = chart_loader.vocal_layers[strum_line_id]
