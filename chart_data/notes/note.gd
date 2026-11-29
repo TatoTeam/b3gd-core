@@ -6,15 +6,6 @@ class_name Note extends TimelinePoint
 
 var length_taken:float = 0
 
-enum NoteState {
-	NOTE_ACTIVE,
-	NOTE_STARTED,
-	NOTE_COMPLETE,
-	NOTE_MISSED,
-}
-
-var note_state: NoteState = NoteState.NOTE_ACTIVE
-
 var parent: Receptor:
 	get():
 		return _parent.get_ref() if _parent else null
@@ -22,6 +13,73 @@ var parent: Receptor:
 		_parent = weakref(value) if value else null
 
 var _parent: WeakRef
+
+var note_state: NoteState = NoteState.NOTE_ACTIVE
+
+enum NoteState {
+	NOTE_ACTIVE,
+	NOTE_STARTED,
+	NOTE_COMPLETE,
+	NOTE_MISSED,
+}
+
+var just_pressed: bool:
+	get():
+		return Input.is_action_just_pressed(parent.action)
+
+var held: bool:
+	get():
+		return Input.is_action_pressed(parent.action)
+
+var just_released: bool:
+	get():
+		return Input.is_action_just_released(parent.action)
+
+var note_distance: float:
+	get():
+		return time - SongAudioPlayer.instance.song_position_seconds
+
+var in_range: bool:
+	get():
+		if past_range:
+			return false
+		return note_distance < NoteInputHandler.instance.hit_window
+
+var past_range: bool:
+	get():
+		return note_distance < -NoteInputHandler.instance.hit_window
+
+func note_input_update() -> void:
+	if in_range:
+		var pressed = just_pressed
+		if note_state == NoteState.NOTE_STARTED:
+			pressed = held
+		
+		if pressed:
+			if length > 0:
+				press_hold()
+			if length <= 0:
+				finish_note()
+	elif past_range:
+		print("missed ", time)
+		miss_note()
+
+func press_hold() -> void:
+	if note_state == NoteState.NOTE_ACTIVE:
+		note_state = NoteState.NOTE_STARTED
+	
+	var current_note_distance := note_distance
+	time -= current_note_distance
+	length += current_note_distance
+	length_taken -= current_note_distance
+
+func finish_note() -> void:
+	note_state = NoteState.NOTE_COMPLETE
+	parent.active_note_id += 1
+
+func miss_note() -> void:
+	note_state = NoteState.NOTE_MISSED
+	parent.active_note_id += 1
 
 const QUANT_LIST := [48, 24, 16, 12, 8, 6, 4, 3]
 
@@ -34,26 +92,3 @@ static func get_quant_id_from_beat(note_beat: float) -> int:
 
 static func get_quant_id(note_time: float) -> int:
 	return get_quant_id_from_beat(SongAudioPlayer.instance.get_beat_from_seconds(note_time))
-
-var receptor_key = "receptor_0"
-
-var just_pressed:
-	get():
-		return Input.is_action_just_pressed(receptor_key)
-
-var receptor_held:
-	get():
-		return Input.is_action_pressed(receptor_key)
-
-var just_released:
-	get():
-		return Input.is_action_just_released(receptor_key)
-
-var in_range:
-	get():
-		var note_distance = time - SongAudioPlayer.instance.song_position_seconds
-		return note_distance < NoteInputHandler.instance.hit_window
-
-func note_input_update() -> void:
-	if just_pressed and in_range:
-		note_state = NoteState.NOTE_COMPLETE

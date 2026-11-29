@@ -20,6 +20,8 @@ func _init():
 func _process(_delta: float) -> void:
 	for strum_line in strum_lines:
 		for receptor in strum_line.receptors:
+			if receptor.active_note == null:
+				return
 			receptor.active_note.note_input_update()
 
 func mute_strumline(strum_line_id, mute):

@@ -24,7 +24,10 @@ class ReceptorInput extends RefCounted:
 	var dummy: bool = false
 	var note: Note = null
 
+
 var last_press:ReceptorInput = ReceptorInput.new()
+
+var action = "receptor_0"
 var active_note_id: int = -1
 var active_note: Note:
 	get():
