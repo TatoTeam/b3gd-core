@@ -147,7 +147,7 @@ func _on_close_button_pressed() -> void:
 	if timeline_point is Note:
 		array = chart.strum_lines
 		for strum_line in array:
-			for receptor in strum_line.receptors:
+			for receptor in strum_line.columns:
 				if receptor.notes.find(timeline_point) >= 0:
 					array = receptor.notes
 	
@@ -177,7 +177,7 @@ func _on_copy_button_pressed() -> void:
 		return
 	
 	for strum_line in ChartEditor.instance.chart.strum_lines:
-		for receptor in strum_line.receptors:
+		for receptor in strum_line.columns:
 			if receptor.notes.find(timeline_point) != -1:
 				ChartEditor.clipboard_note_info.set(timeline_point, receptor)
 				break

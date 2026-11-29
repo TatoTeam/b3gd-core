@@ -14,8 +14,8 @@ func load_notes():
 	for child in get_children():
 		child.queue_free()
 	
-	for child_id in strum_line.receptors.size():
+	for child_id in strum_line.columns.size():
 		var child = receptor_object_scene.instantiate()
-		child.receptor = strum_line.receptors[child_id]
+		child.column = strum_line.columns[child_id]
 		add_child(child)
 		child.init_notes()

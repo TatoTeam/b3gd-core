@@ -11,14 +11,14 @@ func _ready() -> void:
 	if parent is NoteObject:
 		var note = parent.note
 		var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
-		column = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
-		column_count = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.size()
+		column = ChartPlayer.instance.chart.strum_lines[strum_line_id].columns.find(note.parent)
+		column_count = ChartPlayer.instance.chart.strum_lines[strum_line_id].columns.size()
 	
 	if parent is ReceptorObject:
-		var receptor = parent.receptor
+		var receptor = parent.column
 		var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(receptor.parent)
-		column = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(receptor)
-		column_count = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.size()
+		column = ChartPlayer.instance.chart.strum_lines[strum_line_id].columns.find(receptor)
+		column_count = ChartPlayer.instance.chart.strum_lines[strum_line_id].columns.size()
 	
 	if !column_layouts.has(column_count):
 		return

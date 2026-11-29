@@ -23,7 +23,7 @@ func _on_chart_editor_drag_started(_selectable: TimelinePoint):
 	drag_offset_column = 0
 	
 	for strumline in ChartEditor.instance.chart.strum_lines:
-		drag_receptors.append_array(strumline.receptors)
+		drag_receptors.append_array(strumline.columns)
 
 	for selectable in ChartEditor.selection:
 		if selectable is Event:
@@ -113,7 +113,7 @@ func finish_drag():
 
 func update_chart():
 	for strum_line in ChartEditor.instance.chart.strum_lines:
-		for receptor in strum_line.receptors:
+		for receptor in strum_line.columns:
 			receptor.sort_notes()
 	
 	ChartLoader.instance.load_notes()

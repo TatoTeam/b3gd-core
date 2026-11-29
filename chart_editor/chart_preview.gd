@@ -6,10 +6,10 @@ func _draw() -> void:
 	
 	for strum_line in ChartEditor.instance.chart.strum_lines:
 		var strum_line_idx = ChartEditor.instance.chart.strum_lines.find(strum_line)
-		var receptor_count = strum_line.receptors.size()
+		var receptor_count = strum_line.columns.size()
 		
-		for receptor in strum_line.receptors:
-			var receptor_idx = strum_line.receptors.find(receptor)
+		for receptor in strum_line.columns:
+			var receptor_idx = strum_line.columns.find(receptor)
 			for note in receptor.notes:
 				var note_x = (strum_line_idx / float(strum_line_count))
 				note_x += ((receptor_idx + 0.5) / float(receptor_count)) / float(strum_line_count)

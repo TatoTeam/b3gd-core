@@ -32,26 +32,26 @@ func init_hit_notes():
 		hit_note_ids.append([])
 		hitsound_played.append([])
 		
-		for receptor_id in note_manager.strum_lines[strum_line_id].receptors.size():
+		for receptor_id in note_manager.strum_lines[strum_line_id].columns.size():
 			hit_note_ids[-1].append(-1)
 			hitsound_played[-1].append(false)
 			
-			for note_id in note_manager.strum_lines[strum_line_id].receptors[receptor_id].notes.size():
-				var note_to_hit = note_manager.strum_lines[strum_line_id].receptors[receptor_id].notes[note_id]
+			for note_id in note_manager.strum_lines[strum_line_id].columns[receptor_id].notes.size():
+				var note_to_hit = note_manager.strum_lines[strum_line_id].columns[receptor_id].notes[note_id]
 				if note_to_hit.time <= song_audio_player.song_position_seconds:
 					hit_note_ids[-1][-1] = note_id
 
 var _last_note_id: int
 func _process(_delta: float) -> void:
 	for strum_line_id in range(note_manager.strum_lines.size()):
-		for receptor_id in note_manager.strum_lines[strum_line_id].receptors.size():
+		for receptor_id in note_manager.strum_lines[strum_line_id].columns.size():
 			if receptor_id >= hit_note_ids[strum_line_id].size():
 				init_hit_notes()
 			_last_note_id = hit_note_ids[strum_line_id][receptor_id]
 			handle_note(strum_line_id, receptor_id)
 
 func handle_note(strum_line_id, receptor_id):
-	var receptor = note_manager.strum_lines[strum_line_id].receptors[receptor_id]
+	var receptor = note_manager.strum_lines[strum_line_id].columns[receptor_id]
 	
 	if receptor.notes.size() == 0:
 		return

@@ -6,7 +6,7 @@ class_name ReceptorObject
 
 @onready var notes = $Notes
 
-var receptor: Receptor
+var column: Receptor
 
 signal initialised
 
@@ -15,7 +15,7 @@ func init_notes() -> void:
 		notes.remove_child(old_note_object)
 		old_note_object.queue_free()
 	
-	for note in receptor.notes:
+	for note in column.notes:
 		var note_object: NoteObject = note_object_scene.instantiate()
 		note_object.note = note
 		notes.add_child(note_object)
@@ -28,10 +28,10 @@ func _process(_delta: float) -> void:
 	update_notes()
 
 func update_receptor():
-	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(receptor.parent)
-	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(receptor)
+	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(column.parent)
+	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].columns.find(column)
 	var sample_input_data = NoteSampler.SampleInputData.new(
-		receptor, 
+		column, 
 		NoteSampler.SampleInputData.SampleType.RECEPTOR,
 		strum_line_id,
 		receptor_id,

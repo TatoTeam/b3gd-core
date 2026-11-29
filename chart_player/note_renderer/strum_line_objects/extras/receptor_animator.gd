@@ -52,4 +52,4 @@ func looped_animation_time(anim_name: String, at: float) -> float:
 
 
 func _on_receptor_initialised() -> void:
-	receptor = get_parent().receptor
+	receptor = get_parent().column

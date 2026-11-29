@@ -4,10 +4,10 @@ extends HBoxContainer
 @onready var receptor_count = $ReceptorCount
 
 func _ready():
-	receptor_count.text = str(editor_strumline.strumline.receptors.size())
+	receptor_count.text = str(editor_strumline.strumline.columns.size())
 
 func _process(_delta):
-	receptor_count.text = str(editor_strumline.strumline.receptors.size())
+	receptor_count.text = str(editor_strumline.strumline.columns.size())
 
 func _on_add_receptor_pressed():
 	var new_receptor = Receptor.new()
@@ -16,24 +16,24 @@ func _on_add_receptor_pressed():
 	ChartEditor.undo_redo.create_action("Add Receptor")
 	ChartEditor.undo_redo.add_do_reference(new_receptor)
 	ChartEditor.undo_redo.add_do_method(func():
-		editor_strumline.strumline.receptors.append(new_receptor)
+		editor_strumline.strumline.columns.append(new_receptor)
 	)
 	ChartEditor.undo_redo.add_undo_method(func():
-		editor_strumline.strumline.receptors.erase(new_receptor)
+		editor_strumline.strumline.columns.erase(new_receptor)
 	)
 	ChartEditor.undo_redo.commit_action()
 
 func _on_remove_receptor_pressed():
-	if editor_strumline.strumline.receptors.size() == 1: return
+	if editor_strumline.strumline.columns.size() == 1: return
 	
-	var last_receptor = editor_strumline.strumline.receptors[-1]
+	var last_receptor = editor_strumline.strumline.columns[-1]
 	
 	ChartEditor.undo_redo.create_action("Add Receptor")
 	ChartEditor.undo_redo.add_do_reference(last_receptor)
 	ChartEditor.undo_redo.add_do_method(func():
-		editor_strumline.strumline.receptors.erase(last_receptor)
+		editor_strumline.strumline.columns.erase(last_receptor)
 	)
 	ChartEditor.undo_redo.add_undo_method(func():
-		editor_strumline.strumline.receptors.append(last_receptor)
+		editor_strumline.strumline.columns.append(last_receptor)
 	)
 	ChartEditor.undo_redo.commit_action()
