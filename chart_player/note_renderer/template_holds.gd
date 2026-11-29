@@ -16,7 +16,7 @@ func _on_note_updated() -> void:
 	immediate_mesh.clear_surfaces()
 	var note: Note = get_parent().note
 	
-	if note.length <= 0:
+	if note.length <= 0 || true:
 		hide()
 		return
 	
@@ -28,16 +28,6 @@ func _on_note_updated() -> void:
 	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
 	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
 	
-	var sample_input_data = NoteSampler.SampleInputData.new(
-		note, 
-		NoteSampler.SampleInputData.SampleType.HOLD,
-		strum_line_id,
-		receptor_id,
-		0
-	)
-	
-	var hold_info := NoteSampler.instance.sample_point(sample_input_data)
-
 	
 	# TODO: maybe remove scroll speed here idk
 	var quality: int = ceil(note.length * ChartPlayer.instance.chart.scroll_speed * TAIL_QUALITY)
@@ -55,21 +45,22 @@ func _on_note_updated() -> void:
 	
 	samples.resize(quality)
 	
+	var sample_input_data := NoteSampler.SampleInputData.new(
+		note, 
+		NoteSampler.SampleInputData.SampleType.HOLD,
+		strum_line_id,
+		receptor_id,
+		0
+	)
+	
 	for i in quality:
 		var y := i * step
-		
-		sample_input_data = NoteSampler.SampleInputData.new(
-			note, 
-			NoteSampler.SampleInputData.SampleType.HOLD,
-			strum_line_id,
-			receptor_id,
-			y * note.length
-		)
+		sample_input_data.hold_position_seconds = y * note.length
 		
 		samples[i] = NoteSampler.instance.sample_point(sample_input_data)
 	
 	for i in quality:
-		hold_info = samples[i]
+		var hold_info := samples[i]
 		var sample_transform := hold_info.transform
 		
 		var transform_position := sample_transform.origin
