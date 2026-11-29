@@ -7,11 +7,10 @@ signal tracks_loaded()
 signal notes_loaded()
 signal events_loaded()
 
-@export_group("Node References")
-@export var chart_player: ChartPlayer
-@export var song_audio_player: SongAudioPlayer
-@export var note_manager: NoteInputHandler
-@export var event_player: Node
+@onready var chart_player: ChartPlayer = ChartPlayer.instance
+@onready var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance
+@onready var note_manager: NoteInputHandler = NoteInputHandler.instance
+@onready var event_player: EventPlayer = EventPlayer.instance
 
 func _init():
 	instance = self

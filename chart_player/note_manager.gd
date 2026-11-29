@@ -20,7 +20,7 @@ func _init():
 
 func _process(_delta: float) -> void:
 	for strum_line in strum_lines:
-		for column in strum_line.columns:
+		for column in strum_line.receptors:
 			pass
 
 func receptor_input(receptor):
