@@ -30,7 +30,7 @@ func _on_note_updated() -> void:
 	
 	
 	# TODO: maybe remove scroll speed here idk
-	var quality: int = ceil(note.length * ChartPlayer.instance.chart.scroll_speed * TAIL_QUALITY)
+	var quality: int = max(ceil(note.length * ChartPlayer.instance.chart.scroll_speed * TAIL_QUALITY), 2)
 	var step := 1.0 / quality
 	
 	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, tail_material)
