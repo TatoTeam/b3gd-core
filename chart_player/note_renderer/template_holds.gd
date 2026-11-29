@@ -16,7 +16,7 @@ func _on_note_updated() -> void:
 	immediate_mesh.clear_surfaces()
 	var note: Note = get_parent().note
 	
-	if note.length <= 0 || true:
+	if note.length <= 0:
 		hide()
 		return
 	
