@@ -33,10 +33,10 @@ func modifier(sample_input_data: NoteSampler.SampleInputData) -> NoteSampler.Sam
 	match NoteSampler.SampleInputData.SampleType:
 		NoteSampler.SampleInputData.SampleType.NOTE, NoteSampler.SampleInputData.SampleType.HOLD:
 			var note: Note = sample_input_data.ref
-			column_count = note.parent.parent.columns.size()
+			column_count = note.parent.parent.receptors.size()
 		NoteSampler.SampleInputData.SampleType.RECEPTOR:
 			var receptor: Receptor = sample_input_data.ref
-			column_count = receptor.parent.columns.size()
+			column_count = receptor.parent.receptors.size()
 	
 	var column_position = (column - (float(column_count - 1) / 2)) * column_spacing
 	new_output.transform = new_output.transform.translated(Vector3(column_position, 0, 0))

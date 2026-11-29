@@ -77,10 +77,10 @@ func _sync_notes() -> void:
 			continue
 		
 		var origin_x := global_to_timeline(strumline.note_area.global_position).x
-		var columns := strumline.strumline.columns
+		var receptors := strumline.strumline.receptors
 		
-		for dir in columns.size():
-			var receptor: Receptor = columns[dir]
+		for dir in receptors.size():
+			var receptor: Receptor = receptors[dir]
 			receptor.parent = strumline.strumline
 			for note in receptor.notes:
 				if note == null:
@@ -100,7 +100,7 @@ func _sync_notes() -> void:
 				node.note_placer = strumline.note_area
 				node.direction = dir
 				node.position = Vector2(origin_x + dir * ChartEditor.instance.settings.NOTE_SIZE, note.time * pixels_per_second)
-				node.update_visuals(columns.size(), pixels_per_second, timing_revision)
+				node.update_visuals(receptors.size(), pixels_per_second, timing_revision)
 				
 				node.head.scale.y = min(1.0, ChartEditor.instance.settings.editor_zoom)
 				node.head.position.y = -(node.head.size.y * node.head.scale.y * 0.5)

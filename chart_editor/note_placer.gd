@@ -46,10 +46,10 @@ func _has_point(point: Vector2) -> bool:
 	return true
 
 func remove_note(receptor: int, time: float, create_new_action: bool = true):
-	if receptor > strumline_object.strumline.columns.size() - 1 or receptor < 0:
+	if receptor > strumline_object.strumline.receptors.size() - 1 or receptor < 0: 
 		return
 	
-	var notes = strumline_object.strumline.columns[receptor].notes
+	var notes = strumline_object.strumline.receptors[receptor].notes
 	for note in notes:
 		if is_equal_approx(note.time, time):
 			if create_new_action:
@@ -60,13 +60,13 @@ func remove_note(receptor: int, time: float, create_new_action: bool = true):
 			
 			ChartEditor.undo_redo.add_do_method(func():
 				notes.erase(note)
-				strumline_object.strumline.columns[receptor].sort_notes()
+				strumline_object.strumline.receptors[receptor].sort_notes()
 				ChartLoader.instance.load_notes()
 			)
 			
 			ChartEditor.undo_redo.add_undo_method(func():
 				notes.append(note)
-				strumline_object.strumline.columns[receptor].sort_notes()
+				strumline_object.strumline.receptors[receptor].sort_notes()
 				ChartLoader.instance.load_notes()
 			)
 			
@@ -76,7 +76,7 @@ func remove_note(receptor: int, time: float, create_new_action: bool = true):
 			break
 
 func add_note():
-	if note_dir > strumline_object.strumline.columns.size() - 1 or note_dir < 0:
+	if note_dir > strumline_object.strumline.receptors.size() - 1 or note_dir < 0: 
 		return
 	
 	if note_length < 0:
@@ -87,7 +87,7 @@ func add_note():
 	ChartEditor.undo_redo.create_action("Place Note")
 	ChartEditor.clear_selection()
 	
-	for note in strumline_object.strumline.columns[note_dir].notes:
+	for note in strumline_object.strumline.receptors[note_dir].notes:
 		if (note.time > note_time and note.time <= note_time + note_length) or note.time == note_time:
 			remove_note(note_dir, note.time, false)
 		if (note_time > note.time and note_time <= note.time + note.length):
@@ -98,7 +98,7 @@ func add_note():
 			ChartEditor.undo_redo.add_do_property(note, "length", new_note_length)
 			ChartEditor.undo_redo.add_undo_property(note, "length", note.length)
 	
-	var receptor: Receptor = strumline_object.strumline.columns.get(note_dir)
+	var receptor: Receptor = strumline_object.strumline.receptors.get(note_dir)
 	var new_note: Note = load(ChartEditor.current_note_type).new()
 	var note_class = new_note.get_script().get_global_name()
 	if ChartEditor.instance.settings.note_type_settings.has(note_class):
@@ -121,7 +121,7 @@ func add_note():
 	ChartEditor.instance.settings.note_type_settings.set(new_note.get_script().get_global_name(), new_note)
 
 func _process(_delta):
-	if strumline_object.strumline == null or strumline_object.strumline.columns.is_empty():
+	if strumline_object.strumline == null or strumline_object.strumline.receptors.is_empty():
 		if is_instance_valid(preview):
 			preview.hide()
 		return
@@ -131,7 +131,7 @@ func _process(_delta):
 	var timeline_mouse := timeline.global_to_timeline(get_global_mouse_position())
 	var mouse_time := timeline.y_to_time(timeline_mouse.y)
 	if !placing_note:
-		var step := size.x / strumline_object.strumline.columns.size()
+		var step := size.x / strumline_object.strumline.receptors.size()
 		note_dir = floori(mouse_position.x / step)
 		note_time = timeline.y_to_snapped_time(timeline_mouse.y)
 		note_length = 0.0
@@ -158,7 +158,7 @@ func _update_preview() -> void:
 	if not is_instance_valid(preview):
 		return
 
-	preview.visible = (mouse_inside or placing_note) and note_dir >= 0 and note_dir < strumline_object.strumline.columns.size()
+	preview.visible = (mouse_inside or placing_note) and note_dir >= 0 and note_dir < strumline_object.strumline.receptors.size()
 	if not preview.visible:
 		return
 
@@ -177,4 +177,4 @@ func _update_preview() -> void:
 	preview.head.scale.y = min(1.0, ChartEditor.instance.settings.editor_zoom)
 	preview.head.position.y = -(preview.head.size.y * preview.head.scale.y * 0.5)
 	
-	preview.update_visuals(strumline_object.strumline.columns.size(), timeline.pixels_per_second, timeline.timing_revision, true)
+	preview.update_visuals(strumline_object.strumline.receptors.size(), timeline.pixels_per_second, timeline.timing_revision, true)

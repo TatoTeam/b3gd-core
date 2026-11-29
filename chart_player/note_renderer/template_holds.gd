@@ -12,7 +12,7 @@ func _on_note_updated() -> void:
 		show()
 	
 	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
-	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].columns.find(note.parent)
+	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
 	var sample_input_data = NoteSampler.SampleInputData.new(
 		note, 
 		NoteSampler.SampleInputData.SampleType.HOLD,

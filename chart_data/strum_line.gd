@@ -1,10 +1,10 @@
 class_name StrumLine extends Resource
 
 ## The list of Receptors (Also called.. Strums. does the name make sense now?)
-@export var columns: Array[Receptor]:
+@export var receptors: Array[Receptor]:
 	set(value):
-		columns = value
-		for receptor in columns:
+		receptors = value
+		for receptor in receptors:
 			if receptor != null:
 				receptor.parent = self
 

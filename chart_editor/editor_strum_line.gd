@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 	if strumline == null:
 		return
 
-	var count := strumline.columns.size()
+	var count := strumline.receptors.size()
 	var note_size := ChartEditor.instance.settings.NOTE_SIZE
 	note_area.custom_minimum_size.x = count * note_size
 
