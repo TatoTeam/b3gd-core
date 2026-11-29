@@ -5,13 +5,17 @@
 [ext_resource type="Script" uid="uid://bw443scubei54" path="res://b3gd/chart_player/note_renderer/strum_line_objects/extras/column_display_setter.gd" id="3_gn1pl"]
 [ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskin.png" id="4_wcjas"]
 [ext_resource type="Script" uid="uid://gxehiiefubo" path="res://b3gd/chart_player/note_renderer/template_holds.gd" id="5_1idkn"]
+[ext_resource type="Material" uid="uid://c7702b7k64c3" path="res://b3gd/chart_player/note_renderer/strum_line_objects/tail_material.tres" id="5_gn1pl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gn1pl"]
+size = Vector3(0.47094727, 2.210083, 0.001)
 
 [node name="Note" type="Node3D" unique_id=1931072008]
 script = ExtResource("1_vbh25")
 
 [node name="QuantFrameSetter" type="Node" parent="." unique_id=1861199411 node_paths=PackedStringArray("set_frame_on")]
 script = ExtResource("2_vbh25")
-set_frame_on = [NodePath("../Note"), NodePath("../TemplateHolds/HoldEnd"), NodePath("../TemplateHolds/HoldEnd2")]
+set_frame_on = [NodePath("../Note")]
 frame_direction = 1
 quant_frame_list = Array[int]([2, 3, 4, 5, 6, 7, 8, 9, 10])
 
@@ -31,29 +35,13 @@ hframes = 11
 vframes = 3
 frame = 2
 
-[node name="TemplateHolds" type="Node3D" parent="." unique_id=919344380]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, -4.371139e-08, 0, -1, 0)
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=914824274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1102905, 0)
+top_level = true
+material_override = ExtResource("5_gn1pl")
+mesh = SubResource("BoxMesh_gn1pl")
 script = ExtResource("5_1idkn")
-
-[node name="HoldEnd2" type="Sprite3D" parent="TemplateHolds" unique_id=111527676]
-transform = Transform3D(-4.371139e-08, 1.3659809e-07, -1, 1, 5.970892e-15, -4.371139e-08, 0, -3.125, -4.371139e-08, 0, 0, 0)
-offset = Vector2(0, 16)
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("4_wcjas")
-hframes = 11
-vframes = 6
-frame = 24
-
-[node name="HoldEnd" type="Sprite3D" parent="TemplateHolds" unique_id=1209694191]
-transform = Transform3D(-4.371139e-08, 4.371139e-08, -1, 1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 0, 0, 0)
-offset = Vector2(0, -16)
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("4_wcjas")
-hframes = 11
-vframes = 6
-frame = 35
+tail_material = ExtResource("5_gn1pl")
 
 [connection signal="note_updated" from="." to="QuantFrameSetter" method="_on_note_note_updated"]
-[connection signal="note_updated" from="." to="TemplateHolds" method="_on_note_updated"]
+[connection signal="note_updated" from="." to="Tail" method="_on_note_updated"]
