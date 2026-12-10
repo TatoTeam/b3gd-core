@@ -52,6 +52,7 @@ func press_note() -> bool:
 		press_hold()
 	if length <= 0:
 		finish_note()
+	
 	return true
 
 func press_hold() -> void:
@@ -69,12 +70,11 @@ func finish_note() -> void:
 	note_state = NoteState.NOTE_COMPLETE
 	
 	parent.update_last_press(self, false, false)
-	
 	parent.active_note_id += 1
 
 func miss_note() -> void:
 	note_state = NoteState.NOTE_MISSED
-	parent.active_note_missed.emit()
+	parent.note_missed.emit(self)
 	parent.active_note_id += 1
 
 const QUANT_LIST := [48, 24, 16, 12, 8, 6, 4, 3]

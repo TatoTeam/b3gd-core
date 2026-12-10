@@ -1,5 +1,4 @@
 extends Node
-class_name Character
 
 @export var thing_to_animate: Node
 @export var strumline: int
@@ -105,8 +104,8 @@ func note_press(strum_line_id: int, receptor_id: int, note: Note, _hold_delta: f
 	time_since_last_sing = sing_length if note.note_state == Note.NoteState.NOTE_STARTED else 0.0
 	
 	var suffix = ""
-	if note is NoteSuffix:
-		suffix = note.suffix
+	if note is NotePrefix:
+		suffix = note.prefix
 	
 	if current_anim.type == AnimationType.ANIMATION_SING and note.note_state == Note.NoteState.NOTE_STARTED:
 		thing_to_animate.speed_scale = hold_speed * playback_speed

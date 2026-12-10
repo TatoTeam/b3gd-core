@@ -68,7 +68,7 @@ func handle_note(strum_line_id, receptor_id):
 	var next_note = receptor.notes[current_note_id + 1]
 	if next_note.time <= song_audio_player.song_position_seconds:
 		if !song_audio_player.paused:
-			note_manager.note_press.emit(strum_line_id, receptor_id, next_note, 0.0)
+			#note_manager.note_press.emit(strum_line_id, receptor_id, next_note, 0.0)
 			
 			if strum_line_container.strumlines[strum_line_id].hitsounds && !hitsound_played[strum_line_id][receptor_id]:
 				polyphonic_playback.play_stream(NOTE_CLICK)

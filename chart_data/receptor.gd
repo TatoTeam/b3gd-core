@@ -15,9 +15,10 @@ var parent: StrumLine:
 
 var _parent: WeakRef
 
-signal last_press_updated
+signal note_pressed(note: Note)
+signal dummy_pressed()
 @warning_ignore("unused_signal")
-signal active_note_missed
+signal note_missed(note: Note)
 
 class ReceptorInput extends RefCounted:
 	## The time the input occured. Used for rendering
@@ -46,7 +47,10 @@ func update_last_press(note: Note, dummy: bool, ignore_draw: bool):
 	last_press.note = note
 	last_press.dummy = dummy
 	last_press.ignore_draw = ignore_draw
-	last_press_updated.emit()
+	if !dummy:
+		note_pressed.emit(last_press.note)
+	else:
+		dummy_pressed.emit()
 
 func sort_notes():
 	for note in notes:

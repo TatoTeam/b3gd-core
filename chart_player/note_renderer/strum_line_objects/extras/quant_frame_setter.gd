@@ -5,7 +5,6 @@ extends Node
 @onready var note_object:NoteObject = get_parent()
 @export var quant_frame_list: Array[int] = []
 
-
 func _on_note_note_updated() -> void:
 	update_note_quant()
 

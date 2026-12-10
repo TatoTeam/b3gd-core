@@ -1,0 +1,36 @@
+extends Node
+class_name CharacterDancer
+
+@export var dance_animation_list: Array[String] = ["idle"]
+@export var dance_prefix: String = ""
+@export var dance_every_x_beats: int = 2
+@export var dance_over_last_dance = true
+
+@onready var character_animator: CharacterAnimator = get_parent()
+var dance_anim_id = 0
+
+func _ready() -> void:
+	SongAudioPlayer.instance.beat_hit.connect(beat_hit)
+
+func beat_hit(beat: int):
+	if beat % dance_every_x_beats != 0:
+		return
+	
+	if character_animator.is_animation_playing():
+		var playing_last_dance = false
+		
+		for dance_anim_name in dance_animation_list:
+			if character_animator.get_current_animation().ends_with(dance_anim_name):
+				playing_last_dance = true
+		
+		if !playing_last_dance:
+			return
+		if playing_last_dance and !dance_over_last_dance:
+			return
+	
+	
+	if dance_prefix + dance_animation_list[dance_anim_id] in character_animator.get_animation_list():
+		character_animator.play(dance_prefix + dance_animation_list[dance_anim_id])
+	else:
+		character_animator.play(dance_animation_list[dance_anim_id])
+	dance_anim_id = (dance_anim_id + 1) % dance_animation_list.size()
