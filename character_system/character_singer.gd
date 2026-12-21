@@ -26,8 +26,6 @@ func _ready() -> void:
 		i += 1
 
 func note_pressed(note: Note, receptor: int):
-	var anim_name = sing_prefix + column_anim_names[receptor]
-	
 	time_from_cancel = sing_time
 	
 	if note.note_state == Note.NoteState.NOTE_STARTED:
@@ -36,20 +34,31 @@ func note_pressed(note: Note, receptor: int):
 		#character_animator.cancel()
 		return
 	
-	if extra_prefix + anim_name in character_animator.get_animation_list():
-		character_animator.play(extra_prefix + anim_name)
+	play_column_animation(receptor, sing_prefix, extra_prefix)
+	
+	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
+		cancel_column_animation(false, receptor)
+
+func play_column_animation(column: int, prefix: String, try_prefix: String):
+	var anim_name = prefix + column_anim_names[column]
+	
+	if try_prefix + anim_name in character_animator.get_animation_list():
+		character_animator.play(try_prefix + anim_name)
 	else:
 		character_animator.play(anim_name)
-	
-	#if note.length_taken >= 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
-	#	character_animator.cancel()
+
+func cancel_column_animation(force: bool, column: int = 0, prefix: String = sing_prefix):
+	var anim_name = prefix + column_anim_names[column]
+	if !force and !character_animator.get_current_animation().ends_with(anim_name):
+		return
+	character_animator.cancel()
+	sing_finished.emit()
 
 func note_missed(note: Note, receptor: int):
-	pass
+	play_column_animation(receptor, miss_prefix, extra_prefix)
 
 func _process(delta: float) -> void:
 	if time_from_cancel >= 0:
 		time_from_cancel -= delta
 		if time_from_cancel <= 0:
-			character_animator.cancel()
-			sing_finished.emit()
+			cancel_column_animation(true)
