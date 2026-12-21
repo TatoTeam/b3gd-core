@@ -28,7 +28,10 @@ func beat_hit(beat: int):
 		if playing_last_dance and !dance_over_last_dance:
 			return
 	
-	
+	dance()
+
+
+func dance():
 	if dance_prefix + dance_animation_list[dance_anim_id] in character_animator.get_animation_list():
 		character_animator.play(dance_prefix + dance_animation_list[dance_anim_id])
 	else:

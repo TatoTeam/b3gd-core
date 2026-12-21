@@ -9,9 +9,6 @@ func play(animation_name: String , position: float = 0, _use_loop_points: bool =
 	animated_sprite.play(animation_name, 1.0, false)
 	set_playback_position(position)
 
-func get_loop_points(_animation_name: String) -> CharacterAnimationLoopPoints:
-	return null
-
 func get_animation_list() -> Array[String]:
 	return Array(Array(animated_sprite.sprite_frames.get_animation_names()), TYPE_STRING, "", null)
 
@@ -19,13 +16,13 @@ func get_animation_length(_animation_name: String) -> float:
 	return -1.0
 
 func get_current_animation() -> String:
-	return ""
+	return animated_sprite.animation
 
 func pause():
-	pass
+	animated_sprite.pause()
 
 func cancel():
-	pass
+	animated_sprite.stop()
 
 func get_playback_position() -> float:
 	if animated_sprite.animation == "":
@@ -71,3 +68,6 @@ func get_frame_positions(animation_name: String) -> Array[float]:
 		frame_time += frame_duration / fps
 	return_array.append(frame_time)
 	return return_array
+
+func is_animation_playing() -> bool:
+	return animated_sprite.is_playing()

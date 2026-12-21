@@ -19,30 +19,30 @@ enum NoteState {
 	NOTE_MISSED,
 }
 
-var just_pressed: bool:
+var _just_pressed: bool:
 	get(): return Input.is_action_just_pressed(parent.action)
 
-var held: bool:
+var _held: bool:
 	get(): return Input.is_action_pressed(parent.action)
 
-var note_distance: float:
+var _note_distance: float:
 	get(): return time - SongAudioPlayer.instance.song_position_seconds
 
 func note_input_update() -> bool: # Returns true if the input was used, otherwise false
 	return cpu_input_check() if parent.parent.cpu else player_input_check()
 
 func cpu_input_check() -> bool:
-	if note_distance < 0:
+	if _note_distance < 0:
 		return press_note()
 	return false
 
 func player_input_check() -> bool:
-	if note_distance < -NoteInputHandler.instance.hit_window:
+	if _note_distance < -NoteInputHandler.instance.hit_window:
 		miss_note()
 		return false
 	
-	if note_distance < NoteInputHandler.instance.hit_window:
-		if held if note_state == NoteState.NOTE_STARTED else just_pressed:
+	if _note_distance < NoteInputHandler.instance.hit_window:
+		if _held if note_state == NoteState.NOTE_STARTED else _just_pressed:
 			return press_note()
 	
 	return false
@@ -56,15 +56,16 @@ func press_note() -> bool:
 	return true
 
 func press_hold() -> void:
-	if note_state == NoteState.NOTE_ACTIVE:
-		note_state = NoteState.NOTE_STARTED
 	
-	var current_note_distance := note_distance
+	var current_note_distance := _note_distance
 	time -= current_note_distance
 	length += current_note_distance
 	length_taken -= current_note_distance
 	
 	parent.update_last_press(self, false, false)
+	
+	if note_state == NoteState.NOTE_ACTIVE:
+		note_state = NoteState.NOTE_STARTED
 
 func finish_note() -> void:
 	note_state = NoteState.NOTE_COMPLETE

@@ -1,13 +1,29 @@
+@abstract 
 extends Node
 class_name CharacterAnimator
-@abstract
+
+
+static var characters: Dictionary[String, CharacterAnimator]
 
 class CharacterAnimationLoopPoints:
 	var start: float = 0
 	var end: float = 0
 
+## A unique identifier for the character. Should be unique for every character. 
+## If that is not the case, will be given a number suffix at runtime.
 @export var reference_name: String = ""
  
+func _init() -> void:
+	var true_reference_name = reference_name
+	var i = 2
+	while characters.has(true_reference_name): 
+		true_reference_name = reference_name + str(i)
+		i += 1
+	reference_name = true_reference_name
+	print(reference_name)
+	characters[reference_name] = self
+	print(characters)
+
 func play(_animation_name: String , _position: float = 0, _use_loop_points: bool = true):
 	pass
 
