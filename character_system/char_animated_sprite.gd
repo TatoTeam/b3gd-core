@@ -1,11 +1,15 @@
 extends CharacterAnimator
+## CharacterAnimator that animates an AnimatedSprite. Does not have loop point support.
 class_name CharacterAnimatorAnimatedSprite
 
 @export var animated_sprite: AnimatedSprite2D
 
-var current_anim_has_loop_points
+func _process(_delta: float) -> void:
+	animated_sprite.speed_scale = speed * current_animation_speed
 
-func play(animation_name: String , position: float = 0, _use_loop_points: bool = true):
+func play(animation_name: String, position: float = 0, _use_loop_points: bool = true):
+	current_animation_speed = 1.0
+	
 	animated_sprite.play(animation_name, 1.0, false)
 	set_playback_position(position)
 
@@ -13,7 +17,8 @@ func get_animation_list() -> Array[String]:
 	return Array(Array(animated_sprite.sprite_frames.get_animation_names()), TYPE_STRING, "", null)
 
 func get_animation_length(_animation_name: String) -> float:
-	return -1.0
+	var frame_positions = get_frame_positions(_animation_name)
+	return frame_positions[-1]
 
 func get_current_animation() -> String:
 	return animated_sprite.animation
