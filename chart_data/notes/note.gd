@@ -2,7 +2,7 @@ class_name Note extends TimelinePoint
 
 @export_range(0.0, 1.0, 0.0, "or_greater") var length:float = 0
 
-var length_taken:float = 0
+var length_taken: float = 0
 
 var parent: Receptor:
 	get(): return _parent.get_ref() if _parent else null
@@ -37,7 +37,13 @@ func cpu_input_check() -> bool:
 	return false
 
 func player_input_check() -> bool:
-	if _note_distance < -NoteInputHandler.instance.hit_window:
+	var note_miss_point = -NoteInputHandler.instance.hit_window
+	if note_state == NoteState.NOTE_STARTED:
+		note_miss_point = -NoteInputHandler.instance.hold_window
+		if _note_distance + length < 0:
+			return press_note()
+	
+	if _note_distance < note_miss_point:
 		miss_note()
 		return false
 	
@@ -56,7 +62,6 @@ func press_note() -> bool:
 	return true
 
 func press_hold() -> void:
-	
 	var current_note_distance := _note_distance
 	time -= current_note_distance
 	length += current_note_distance

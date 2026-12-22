@@ -13,6 +13,7 @@ class SampleInputData:
 		HOLD,
 		RECEPTOR,
 	}
+	var source: Object
 	var ref: Resource
 	
 	var sample_type: SampleType
@@ -20,7 +21,8 @@ class SampleInputData:
 	var column: int = -1
 	var hold_position_seconds: float = 0.0 # in seconds (same as song_position_seconds)
 	
-	func _init(_ref: Resource, _sample_type: SampleType, _strum_line_owner_id: int = -1, _column: int = -1, _hold_position_seconds: float = 0.0):
+	func _init(_source: Object, _ref: Resource, _sample_type: SampleType, _strum_line_owner_id: int = -1, _column: int = -1, _hold_position_seconds: float = 0.0):
+		self.source = _source
 		self.ref = _ref
 		self.sample_type = _sample_type
 		self.strum_line_owner_id = _strum_line_owner_id

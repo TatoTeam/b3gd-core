@@ -17,18 +17,14 @@ class CharacterAnimationLoopPoints:
 @export var speed: float = 1.0
 var current_animation_speed := 1.0 
 
-
-
-func _init() -> void:
+func _enter_tree():
 	var true_reference_name = reference_name
 	var i = 2
 	while characters.has(true_reference_name): 
 		true_reference_name = reference_name + str(i)
 		i += 1
 	reference_name = true_reference_name
-	print(reference_name)
 	characters[reference_name] = self
-	print(characters)
 
 func play(_animation_name: String , _position: float = 0, _use_loop_points: bool = true):
 	current_animation_speed = 1.0

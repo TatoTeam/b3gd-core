@@ -4,7 +4,8 @@ static var instance: NoteInputHandler
 
 ## Hit window in seconds. 
 ## a hit window of 0.2 means 0.2 seconds before and after.
-@export var hit_window = 0.1
+@export var hit_window = 0.14
+@export var hold_window = 0.28
 
 @onready var chart_loader: ChartLoader = ChartLoader.instance
 @onready var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance

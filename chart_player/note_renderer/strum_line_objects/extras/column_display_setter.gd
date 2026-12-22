@@ -1,4 +1,4 @@
-class_name ColumnDisplaySetter extends Node
+class_name NoteObjectColumnRotation extends Node
 
 @onready var parent = get_parent()
 @export var column_layouts: Dictionary[int, PackedFloat32Array]

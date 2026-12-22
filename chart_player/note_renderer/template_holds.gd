@@ -12,6 +12,9 @@ func _init():
 	mesh = immediate_mesh
 
 func _on_note_updated() -> void:
+	if !is_visible_in_tree():
+		return
+	
 	immediate_mesh.clear_surfaces()
 	var note: Note = get_parent().note
 	
@@ -43,6 +46,7 @@ func _on_note_updated() -> void:
 	samples.resize(quality)
 	
 	var sample_input_data := NoteSampler.SampleInputData.new(
+		self,
 		note, 
 		NoteSampler.SampleInputData.SampleType.HOLD,
 		strum_line_id,

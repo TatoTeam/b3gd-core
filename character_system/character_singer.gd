@@ -1,7 +1,7 @@
 extends Node
 class_name CharacterSinger
 
-@export var strum_line_id = 1
+@export var strum_line_id = 0
 
 @export_subgroup("Animation Info")
 @export var column_anim_names: Array[String] = ["left", "down", "up", "right"]
@@ -10,7 +10,7 @@ class_name CharacterSinger
 @export var extra_prefix: String = ""
 @export_subgroup("Playback Info")
 @export var note_press_sing_time := 4.0
-@export var hold_complete_sing_time := 0.0
+@export var hold_complete_sing_time := 0.15
 @export var miss_player: AudioStreamPlayer
 
 signal sing_finished

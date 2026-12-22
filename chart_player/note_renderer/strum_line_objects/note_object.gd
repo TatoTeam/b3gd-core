@@ -9,8 +9,20 @@ var note: Note
 signal note_updated
 
 func update_note() -> void:
+	if !is_visible_in_tree():
+		note_updated.emit()
+		return
+	
+	var note_to_ref = note
+	if note.note_state == Note.NoteState.NOTE_STARTED:
+		note_to_ref = note.duplicate()
+		var move_note_by = SongAudioPlayer.instance.song_position_seconds - note_to_ref.time
+		note_to_ref.time += move_note_by
+		note_to_ref.length -= move_note_by
+	
 	var sample_input_data = NoteSampler.SampleInputData.new(
-		note, 
+		self,
+		note_to_ref, 
 		NoteSampler.SampleInputData.SampleType.NOTE,
 		strum_line_id,
 		receptor_id,

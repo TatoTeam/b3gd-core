@@ -31,6 +31,7 @@ func update_receptor():
 	var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(receptor.parent)
 	var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(receptor)
 	var sample_input_data = NoteSampler.SampleInputData.new(
+		self,
 		receptor, 
 		NoteSampler.SampleInputData.SampleType.RECEPTOR,
 		strum_line_id,
@@ -42,7 +43,3 @@ func update_receptor():
 func update_notes() -> void:
 	for note_object:NoteObject in notes.get_children():
 		note_object.update_note()
-		if note_object.note.note_state == Note.NoteState.NOTE_COMPLETE:
-			note_object.queue_free()
-		if note_object.note.note_state == Note.NoteState.NOTE_MISSED:
-			note_object.queue_free()
