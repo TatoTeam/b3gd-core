@@ -33,17 +33,6 @@ func _on_note_updated() -> void:
 	var quality: int = max(ceil(note.length * hold_points_per_second), 2)
 	var step := 1.0 / (quality - 1.0)
 	
-	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, hold_material)
-	
-	var last_left: Vector3
-	var last_right: Vector3
-	var last_uv_left: Vector2
-	var last_uv_right: Vector2
-	var has_last := false
-	
-	var samples: Array[NoteSampler.SampleOutputData] = []
-	
-	samples.resize(quality)
 	
 	var sample_input_data := NoteSampler.SampleInputData.new(
 		self,
@@ -54,11 +43,30 @@ func _on_note_updated() -> void:
 		0
 	)
 	
+	var samples: Array[NoteSampler.SampleOutputData] = []
+	samples.resize(quality)
+	var sample_distance: Array[float] = []
+	
 	for i in quality:
 		var y := i * step
 		sample_input_data.hold_position_seconds = y * note.length
 		
 		samples[i] = NoteSampler.instance.sample_point(sample_input_data)
+		if i == 0:
+			sample_distance.append(0.0)
+		else:
+			var distance = samples[i - 1].transform.origin.distance_to(samples[i].transform.origin)
+			sample_distance.append(sample_distance[i - 1] + distance)
+	
+	
+	
+	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, hold_material)
+	
+	var last_left: Vector3
+	var last_right: Vector3
+	var last_uv_left: Vector2
+	var last_uv_right: Vector2
+	var has_last := false
 	
 	for i in quality:
 		var hold_info := samples[i]
@@ -79,8 +87,9 @@ func _on_note_updated() -> void:
 		var left := transform_position - perpendicular * width_transformed
 		var right := transform_position + perpendicular * width_transformed
 		
-		var uv_left := Vector2(0, 0)
-		var uv_right := Vector2(0, 0)
+		var distance_from_end := (sample_distance[i] - sample_distance[-1]) * 0.5
+		var uv_left := Vector2(0, distance_from_end / width)
+		var uv_right := Vector2(1, distance_from_end / width)
 		
 		if has_last:
 			_add_vertex(immediate_mesh, last_left,  Vector3(1, 0, 0), last_uv_left)

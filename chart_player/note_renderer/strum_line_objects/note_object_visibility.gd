@@ -27,7 +27,11 @@ func note_updated() -> void:
 	var note_distance = parent.note._note_distance
 	var visible = note_distance <= note_visible_from_distance
 	
-	parent.visible = visible
+	if !parent.visible and visible:
+		parent.visible = visible
+		parent.update_note()
+	else:
+		parent.visible = visible
 	
 	if remove_note_in_state[parent.note.note_state]:
 		parent.queue_free()
