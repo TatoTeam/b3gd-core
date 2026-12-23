@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://yun2cik2wu08"]
+[gd_scene format=4 uid="uid://yun2cik2wu08"]
 
 [ext_resource type="Script" uid="uid://deaqasrxhhenn" path="res://b3gd/chart_player/note_renderer/strum_line_objects/note_object.gd" id="1_vbh25"]
 [ext_resource type="Script" uid="uid://ct2l7465y5htf" path="res://b3gd/chart_player/note_renderer/strum_line_objects/extras/quant_frame_setter.gd" id="2_vbh25"]
@@ -6,12 +6,49 @@
 [ext_resource type="Script" uid="uid://b1ml2ly4631h1" path="res://b3gd/chart_player/note_renderer/strum_line_objects/note_object_visibility.gd" id="4_eknnj"]
 [ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskin.png" id="4_wcjas"]
 [ext_resource type="Script" uid="uid://gxehiiefubo" path="res://b3gd/chart_player/note_renderer/template_holds.gd" id="5_1idkn"]
-[ext_resource type="Material" uid="uid://c7702b7k64c3" path="res://b3gd/chart_player/note_renderer/strum_line_objects/tail_material.tres" id="5_gn1pl"]
+[ext_resource type="Shader" uid="uid://cqvopi010mypb" path="res://b3gd/chart_player/note_renderer/strum_line_objects/hold_mat.gdshader" id="7_wcjas"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_gn1pl"]
-size = Vector3(0.47094727, 2.210083, 0.001)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eknnj"]
+render_priority = 0
+shader = ExtResource("7_wcjas")
+shader_parameter/texture_source = ExtResource("4_wcjas")
+shader_parameter/grid_size = Vector2i(11, 6)
+shader_parameter/tail_grid_space = Vector2i(2, 3)
+shader_parameter/hold_grid_space = Vector2i(2, 2)
+shader_parameter/uv_tail_height = 0.5
+shader_parameter/uv_hold_height = 0.5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gn1pl"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_4ngkm"]
+_surfaces = [{
+"aabb": AABB(-1, 4.371139e-08, 0, 2, 1e-05, 6),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
+"name": "Plane_1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AABbA6qqAAD//wAAAAAAAP//WwOqqgAAAAAAAAAAAAAAAHkE//8AAP//eQT//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gsxda"]
+resource_name = "test_hold_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 4.371139e-08, 0, 2, 1e-05, 6),
+"attribute_data": PackedByteArray("/39VVf//AAD//1VV/38AAP9//3////9/"),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
+"material": SubResource("ShaderMaterial_eknnj"),
+"name": "Plane_1",
+"primitive": 3,
+"uv_scale": Vector4(1.9999999, 6, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AABbA6qq/7///wAAAAD/v///WwOqqv+/AAAAAAAA/78AAHkE////v///eQT///+/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_4ngkm")
 
 [node name="Note" type="Node3D" unique_id=1931072008]
 script = ExtResource("1_vbh25")
@@ -34,7 +71,7 @@ script = ExtResource("4_eknnj")
 head = NodePath("../Note")
 
 [node name="Note" type="Sprite3D" parent="." unique_id=2089016890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("4_wcjas")
@@ -43,11 +80,11 @@ vframes = 3
 frame = 2
 
 [node name="Hold" type="MeshInstance3D" parent="." unique_id=914824274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1102905, 0)
+transform = Transform3D(0.32, 0, 0, 0, -1.3987644e-08, -0.32, 0, 0.32, -1.3987644e-08, 0, 0, 0)
 top_level = true
-material_override = ExtResource("5_gn1pl")
-mesh = SubResource("BoxMesh_gn1pl")
+mesh = SubResource("ArrayMesh_gsxda")
 script = ExtResource("5_1idkn")
-hold_material = SubResource("StandardMaterial3D_gn1pl")
+width = 0.32
+hold_material = SubResource("ShaderMaterial_eknnj")
 
 [connection signal="note_updated" from="." to="Hold" method="_on_note_updated"]
