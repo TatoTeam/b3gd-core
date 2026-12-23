@@ -1,0 +1,32 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://dt860uao6856g"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s24nj"]
+_surfaces = [{
+"aabb": AABB(-1, 4.371139e-08, 0, 2, 1e-05, 6),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
+"name": "Plane_1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AABbA6qqAAD//wAAAAAAAP//WwOqqgAAAAAAAAAAAAAAAHkE//8AAP//eQT//wAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "test_hold_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 4.371139e-08, 0, 2, 1e-05, 6),
+"attribute_data": PackedByteArray("/39VVf//AAD//1VV/38AAP9//3////9/"),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
+"name": "Plane_1",
+"primitive": 3,
+"uv_scale": Vector4(1.9999999, 6, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AABbA6qq/7///wAAAAD/v///WwOqqv+/AAAAAAAA/78AAHkE////v///eQT///+/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_s24nj")

@@ -1,8 +1,20 @@
-class_name NoteObjectColumnRotation extends Node
+class_name NoteSkinColumnRotation extends Node
 
 @onready var parent = get_parent()
-@export var column_layouts: Dictionary[int, PackedFloat32Array]
+@export var column_layouts: Dictionary[int, PackedFloat32Array] = {
+	1: PackedFloat32Array([0]),
+	2: PackedFloat32Array([0, 180]),
+	3: PackedFloat32Array([0, 0, 180]),
+	4: PackedFloat32Array([0, 90, -90, 180]),
+	5: PackedFloat32Array([0, 90, 0, -90, 180]),
+	6: PackedFloat32Array([0, 90, 180, 0, -90, 180]),
+	7: PackedFloat32Array([0, 90, 180, 0, 0, -90, 180]),
+	8: PackedFloat32Array([0, 90, -90, 180, 0, 90, -90, 180]),
+	9: PackedFloat32Array([0, 90, -90, 180, 0, 0, 90, -90, 180]),
+	10: PackedFloat32Array([0, 90, -90, 180, 0, 180, 0, 90, -90, 180]),
+}
 @export var nodes_to_rotate: Array[Node3D]
+@export_enum("x", "y", "z") var rotation_axis = "z"
 
 
 func _ready() -> void:
@@ -24,4 +36,4 @@ func _ready() -> void:
 		return
 	
 	for node in nodes_to_rotate:
-		node.rotation_degrees.z = column_layouts[column_count][column]
+		node.rotation_degrees[rotation_axis] = column_layouts[column_count][column]

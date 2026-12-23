@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://cr3x8h58rufy1" path="res://b3gd/chart_player/event_player.gd" id="3_v3b1e"]
 [ext_resource type="Script" uid="uid://rypo2bh7qid7" path="res://b3gd/chart_player/note_manager.gd" id="4_t3y1r"]
 [ext_resource type="Script" uid="uid://dgeiwlewjhd38" path="res://b3gd/chart_player/chart_editor_activate.gd" id="5_cmch3"]
-[ext_resource type="PackedScene" uid="uid://cnor13p10kl3y" path="res://b3gd/chart_player/note_renderer/strum_line_objects/strum_line_object.tscn" id="7_wento"]
+[ext_resource type="PackedScene" uid="uid://bvmvpqtul6k0m" path="res://b3gd/chart_player/note_renderer/strum_line_objects/strum_line_object.tscn" id="7_wento"]
+[ext_resource type="PackedScene" uid="uid://cnor13p10kl3y" path="res://b3gd/chart_player/noteskins/test_standard/strum_line_object.tscn" id="8_darji"]
 [ext_resource type="Script" uid="uid://drva5tked0iuy" path="res://b3gd/chart_player/note_renderer/note_camera.gd" id="9_wento"]
 [ext_resource type="Script" uid="uid://cd8poex7f63c3" path="res://b3gd/chart_player/note_renderer/note_sampler.gd" id="10_wento"]
 [ext_resource type="Script" uid="uid://37a415a3svro" path="res://b3gd/chart_player/note_renderer/basic_mods/note_scroller.gd" id="11_n4u7r"]
@@ -58,10 +59,9 @@ near = 1.0
 far = 80.0
 script = ExtResource("9_wento")
 
-[node name="StrumLine2" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=1622409965 instance=ExtResource("7_wento")]
-strum_line_idx = 0
+[node name="StrumLineObject" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=2053289608 instance=ExtResource("7_wento")]
 
-[node name="StrumLine" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=1204741249 instance=ExtResource("7_wento")]
+[node name="StrumLine" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=1204741249 instance=ExtResource("8_darji")]
 
 [node name="NoteSampler" type="Node" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=620637516]
 script = ExtResource("10_wento")

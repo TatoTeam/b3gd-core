@@ -1,4 +1,6 @@
-extends MeshInstance3D
+class_name NoteObjectBendyHolds extends MeshInstance3D
+
+@onready var parent: NoteObject = get_parent()
 
 @export var width := 0.3
 @export var hold_points_per_second := 16.0
@@ -11,7 +13,10 @@ func _init():
 	immediate_mesh = ImmediateMesh.new()
 	mesh = immediate_mesh
 
-func _on_note_updated() -> void:
+func _ready() -> void:
+	parent.note_updated.connect(note_updated)
+
+func note_updated() -> void:
 	if !is_visible_in_tree():
 		return
 	

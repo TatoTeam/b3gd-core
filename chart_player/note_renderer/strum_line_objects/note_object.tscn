@@ -1,90 +1,44 @@
-[gd_scene format=4 uid="uid://yun2cik2wu08"]
+[gd_scene format=3 uid="uid://biw7h2hvhigjo"]
 
 [ext_resource type="Script" uid="uid://deaqasrxhhenn" path="res://b3gd/chart_player/note_renderer/strum_line_objects/note_object.gd" id="1_vbh25"]
-[ext_resource type="Script" uid="uid://ct2l7465y5htf" path="res://b3gd/chart_player/note_renderer/strum_line_objects/extras/quant_frame_setter.gd" id="2_vbh25"]
-[ext_resource type="Script" uid="uid://bw443scubei54" path="res://b3gd/chart_player/note_renderer/strum_line_objects/extras/column_display_setter.gd" id="3_gn1pl"]
-[ext_resource type="Script" uid="uid://b1ml2ly4631h1" path="res://b3gd/chart_player/note_renderer/strum_line_objects/note_object_visibility.gd" id="4_eknnj"]
-[ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskin.png" id="4_wcjas"]
-[ext_resource type="Script" uid="uid://gxehiiefubo" path="res://b3gd/chart_player/note_renderer/template_holds.gd" id="5_1idkn"]
-[ext_resource type="Shader" uid="uid://cqvopi010mypb" path="res://b3gd/chart_player/note_renderer/strum_line_objects/hold_mat.gdshader" id="7_wcjas"]
+[ext_resource type="Texture2D" uid="uid://rktxn6nihtt1" path="res://b3gd/chart_player/note_renderer/fallback_assets/note.png" id="2_4y58o"]
+[ext_resource type="Script" uid="uid://bw443scubei54" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/column_rotation.gd" id="3_gn1pl"]
+[ext_resource type="ArrayMesh" uid="uid://dt860uao6856g" path="res://b3gd/chart_player/note_renderer/fallback_assets/hold_default_model.tres" id="3_s24nj"]
+[ext_resource type="Script" uid="uid://b1ml2ly4631h1" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/visibility.gd" id="4_eknnj"]
+[ext_resource type="Script" uid="uid://gxehiiefubo" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/bendy_holds.gd" id="5_1idkn"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eknnj"]
-render_priority = 0
-shader = ExtResource("7_wcjas")
-shader_parameter/texture_source = ExtResource("4_wcjas")
-shader_parameter/grid_size = Vector2i(11, 6)
-shader_parameter/tail_grid_space = Vector2i(2, 3)
-shader_parameter/hold_grid_space = Vector2i(2, 2)
-shader_parameter/uv_tail_height = 0.5
-shader_parameter/uv_hold_height = 0.5
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vbh25"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_4ngkm"]
-_surfaces = [{
-"aabb": AABB(-1, 4.371139e-08, 0, 2, 1e-05, 6),
-"format": 34896613377,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
-"name": "Plane_1",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 6,
-"vertex_data": PackedByteArray("AABbA6qqAAD//wAAAAAAAP//WwOqqgAAAAAAAAAAAAAAAHkE//8AAP//eQT//wAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_gsxda"]
-resource_name = "test_hold_Plane"
-_surfaces = [{
-"aabb": AABB(-1, 4.371139e-08, 0, 2, 1e-05, 6),
-"attribute_data": PackedByteArray("/39VVf//AAD//1VV/38AAP9//3////9/"),
-"format": 34896613399,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAACAAUA"),
-"material": SubResource("ShaderMaterial_eknnj"),
-"name": "Plane_1",
-"primitive": 3,
-"uv_scale": Vector4(1.9999999, 6, 0, 0),
-"vertex_count": 6,
-"vertex_data": PackedByteArray("AABbA6qq/7///wAAAAD/v///WwOqqv+/AAAAAAAA/78AAHkE////v///eQT///+/////f////3////9/////f////3////9/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_4ngkm")
-
-[node name="Note" type="Node3D" unique_id=1931072008]
+[node name="NoteObject" type="Node3D" unique_id=167977117]
 script = ExtResource("1_vbh25")
+metadata/_custom_type_script = "uid://deaqasrxhhenn"
 
-[node name="NoteObjectQuantFrame" type="Node" parent="." unique_id=1861199411 node_paths=PackedStringArray("set_frame_on")]
-script = ExtResource("2_vbh25")
-set_frame_on = [NodePath("../Note")]
-frame_direction = 1
-quant_frame_list = Array[int]([2, 3, 4, 5, 6, 7, 8, 9, 10])
-
-[node name="NoteObjectColumnRotation" type="Node" parent="." unique_id=1251095161 node_paths=PackedStringArray("nodes_to_rotate")]
+[node name="NoteSkinColumnRotation" type="Node" parent="." unique_id=715126701 node_paths=PackedStringArray("nodes_to_rotate")]
 script = ExtResource("3_gn1pl")
-column_layouts = Dictionary[int, PackedFloat32Array]({
-4: PackedFloat32Array(0, 90, -90, 180)
-})
 nodes_to_rotate = [NodePath("../Note")]
+metadata/_custom_type_script = "uid://bw443scubei54"
 
-[node name="NoteObjectVisibility" type="Node" parent="." unique_id=1403267581 node_paths=PackedStringArray("head")]
+[node name="NoteObjectVisibility" type="Node" parent="." unique_id=673440900 node_paths=PackedStringArray("head")]
 script = ExtResource("4_eknnj")
 head = NodePath("../Note")
+remove_note_in_state = Dictionary[int, bool]({
+0: false,
+1: false,
+2: true,
+3: true
+})
+metadata/_custom_type_script = "uid://b1ml2ly4631h1"
 
-[node name="Note" type="Sprite3D" parent="." unique_id=2089016890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("4_wcjas")
-hframes = 11
-vframes = 3
-frame = 2
+[node name="Note" type="Sprite3D" parent="." unique_id=644653819]
+texture = ExtResource("2_4y58o")
 
-[node name="Hold" type="MeshInstance3D" parent="." unique_id=914824274]
-transform = Transform3D(0.32, 0, 0, 0, -1.3987644e-08, -0.32, 0, 0.32, -1.3987644e-08, 0, 0, 0)
-top_level = true
-mesh = SubResource("ArrayMesh_gsxda")
+[node name="NoteObjectBendyHolds" type="MeshInstance3D" parent="." unique_id=1640629404]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0)
+mesh = ExtResource("3_s24nj")
+surface_material_override/0 = SubResource("StandardMaterial3D_vbh25")
 script = ExtResource("5_1idkn")
-width = 0.32
-hold_material = SubResource("ShaderMaterial_eknnj")
-
-[connection signal="note_updated" from="." to="Hold" method="_on_note_updated"]
+width = 0.1
+hold_material = SubResource("StandardMaterial3D_vbh25")
+metadata/_custom_type_script = "uid://gxehiiefubo"

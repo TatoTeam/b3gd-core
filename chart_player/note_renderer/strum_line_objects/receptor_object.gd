@@ -4,13 +4,17 @@ class_name ReceptorObject
 @export var note_object_scene:PackedScene
 @export var receptor_index = 0
 
-@onready var notes = $Notes
+var notes: Node3D
 
 var receptor: Receptor
 
 signal initialised
 
 func init_notes() -> void:
+	if notes == null:
+		notes = Node3D.new()
+		add_child(notes)
+	
 	for old_note_object in notes.get_children():
 		notes.remove_child(old_note_object)
 		old_note_object.queue_free()
