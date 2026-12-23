@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://223mam7be1wl" path="res://b3gd/chart_player/chart_loader.gd" id="1_62xbj"]
 [ext_resource type="Script" uid="uid://bpt0v2hxb23lq" path="res://b3gd/chart_player/song_audio_player.gd" id="3_my5jg"]
 [ext_resource type="Script" uid="uid://cr3x8h58rufy1" path="res://b3gd/chart_player/event_player.gd" id="3_v3b1e"]
+[ext_resource type="Script" uid="uid://c0wyqx6e6hva4" path="res://b3gd/chart_player/countdown.gd" id="4_n4u7r"]
 [ext_resource type="Script" uid="uid://rypo2bh7qid7" path="res://b3gd/chart_player/note_manager.gd" id="4_t3y1r"]
 [ext_resource type="Script" uid="uid://dgeiwlewjhd38" path="res://b3gd/chart_player/chart_editor_activate.gd" id="5_cmch3"]
 [ext_resource type="PackedScene" uid="uid://bvmvpqtul6k0m" path="res://b3gd/chart_player/note_renderer/strum_line_objects/strum_line_object.tscn" id="7_wento"]
@@ -23,13 +24,14 @@ script = ExtResource("1_62xbj")
 [node name="EventPlayer" type="Node" parent="." unique_id=746537916]
 script = ExtResource("3_v3b1e")
 
+[node name="Countdown" type="Node" parent="." unique_id=14311708]
+script = ExtResource("4_n4u7r")
+
 [node name="SongAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1704886237]
 script = ExtResource("3_my5jg")
 
 [node name="NoteInputHandler" type="Node" parent="." unique_id=1686211870]
 script = ExtResource("4_t3y1r")
-
-[node name="StatusHandler" type="Node" parent="." unique_id=1058364644]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2126257445]
 

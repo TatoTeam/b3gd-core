@@ -14,7 +14,7 @@ var _song_position_raw: float:
 		var true_prog = get_playback_position() + (mix_adj * pitch_scale)
 		return true_prog
 
-var song_position_seconds = 0:
+var song_position_seconds = 0.0:
 	set(value):
 		var previous_beat = song_position_beats
 		song_position_seconds = value
@@ -64,6 +64,7 @@ var song_position_beats:
 		return beat_since_beat_start + get_beat_of_bpm_change(bpm_events_index)
 
 @onready var output_latency = AudioServer.get_output_latency()
+
 @onready var scrub_timer = Timer.new()
 
 func get_beat_of_bpm_change(bpm_index: int):
