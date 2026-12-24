@@ -1,8 +1,8 @@
 extends Node
 
 @export var strum_line_offsets: Array[Vector2] = [
-	Vector2(0.25, 0.9),
-	Vector2(0.75, 0.9),
+	Vector2(0.25, 0.85),
+	Vector2(0.75, 0.85),
 ]
 
 @export var column_spacing: float = 0.7
