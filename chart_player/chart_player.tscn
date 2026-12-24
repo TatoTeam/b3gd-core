@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://dfywqgr404x2a"]
 
-[ext_resource type="Script" uid="uid://223mam7be1wl" path="res://b3gd/chart_player/chart_loader.gd" id="1_62xbj"]
-[ext_resource type="Script" uid="uid://bpt0v2hxb23lq" path="res://b3gd/chart_player/song_audio_player.gd" id="3_my5jg"]
-[ext_resource type="Script" uid="uid://cr3x8h58rufy1" path="res://b3gd/chart_player/event_player.gd" id="3_v3b1e"]
+[ext_resource type="PackedScene" uid="uid://ddppq0i6jkfg4" path="res://b3gd/chart_player/chart_player_essentials.tscn" id="2_5icij"]
 [ext_resource type="Script" uid="uid://c0wyqx6e6hva4" path="res://b3gd/chart_player/countdown.gd" id="4_n4u7r"]
-[ext_resource type="Script" uid="uid://rypo2bh7qid7" path="res://b3gd/chart_player/note_manager.gd" id="4_t3y1r"]
 [ext_resource type="Script" uid="uid://dgeiwlewjhd38" path="res://b3gd/chart_player/chart_editor_activate.gd" id="5_cmch3"]
 [ext_resource type="PackedScene" uid="uid://bvmvpqtul6k0m" path="res://b3gd/chart_player/note_renderer/strum_line_objects/strum_line_object.tscn" id="7_wento"]
-[ext_resource type="PackedScene" uid="uid://cnor13p10kl3y" path="res://b3gd/chart_player/noteskins/test_standard/strum_line_object.tscn" id="8_darji"]
 [ext_resource type="Script" uid="uid://drva5tked0iuy" path="res://b3gd/chart_player/note_renderer/note_camera.gd" id="9_wento"]
 [ext_resource type="Script" uid="uid://cd8poex7f63c3" path="res://b3gd/chart_player/note_renderer/note_sampler.gd" id="10_wento"]
 [ext_resource type="Script" uid="uid://37a415a3svro" path="res://b3gd/chart_player/note_renderer/basic_mods/note_scroller.gd" id="11_n4u7r"]
@@ -15,23 +11,15 @@
 
 [sub_resource type="Environment" id="Environment_v3b1e"]
 
-[node name="ChartPlayer" type="Node" unique_id=192656738]
+[node name="ChartPlayer" type="Node" unique_id=192656738 node_paths=PackedStringArray("ui")]
 script = ExtResource("5_cmch3")
+ui = NodePath("UI")
 
-[node name="ChartLoader" type="Node" parent="." unique_id=2030037540]
-script = ExtResource("1_62xbj")
-
-[node name="EventPlayer" type="Node" parent="." unique_id=746537916]
-script = ExtResource("3_v3b1e")
-
-[node name="Countdown" type="Node" parent="." unique_id=14311708]
+[node name="Countdown" type="Node" parent="." unique_id=1627392416]
 script = ExtResource("4_n4u7r")
+metadata/_custom_type_script = "uid://c0wyqx6e6hva4"
 
-[node name="SongAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1704886237]
-script = ExtResource("3_my5jg")
-
-[node name="NoteInputHandler" type="Node" parent="." unique_id=1686211870]
-script = ExtResource("4_t3y1r")
+[node name="ChartPlayerEssentials" parent="." unique_id=1770028175 instance=ExtResource("2_5icij")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2126257445]
 
@@ -45,6 +33,7 @@ focus_mode = 0
 stretch = true
 
 [node name="StrumlinesSubViewport" type="SubViewport" parent="UI/Strumlines" unique_id=8042913]
+own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 anisotropic_filtering_level = 0
@@ -63,20 +52,19 @@ script = ExtResource("9_wento")
 
 [node name="StrumLineObject" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=2053289608 instance=ExtResource("7_wento")]
 
-[node name="StrumLine" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=1204741249 instance=ExtResource("8_darji")]
+[node name="StrumLineObject2" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=1428205653 instance=ExtResource("7_wento")]
+strum_line_idx = 1
 
-[node name="NoteSampler" type="Node" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=620637516]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="UI/Strumlines/StrumlinesSubViewport" unique_id=1732893515]
+environment = SubResource("Environment_v3b1e")
+
+[node name="NoteSampler" type="Node" parent="UI" unique_id=1963452859]
 script = ExtResource("10_wento")
+metadata/_custom_type_script = "uid://cd8poex7f63c3"
 
-[node name="StrumLineSeperator" type="Node" parent="UI/Strumlines/StrumlinesSubViewport/NoteSampler" unique_id=263664569]
+[node name="StrumLineSeperator" type="Node" parent="UI/NoteSampler" unique_id=263664569]
 script = ExtResource("11_yao2k")
 strum_line_offsets = Array[Vector2]([Vector2(0.25, 0.85), Vector2(0.75, 0.85)])
 
-[node name="NoteScroller" type="Node" parent="UI/Strumlines/StrumlinesSubViewport/NoteSampler" unique_id=1455479921]
+[node name="NoteScroller" type="Node" parent="UI/NoteSampler" unique_id=1455479921]
 script = ExtResource("11_n4u7r")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1732893515]
-environment = SubResource("Environment_v3b1e")
-
-[connection signal="pre_init_events" from="EventPlayer" to="SongAudioPlayer" method="on_event_pre_init"]
-[connection signal="finished" from="SongAudioPlayer" to="SongAudioPlayer" method="on_finished"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ddppq0i6jkfg4"]
+
+[ext_resource type="Script" uid="uid://223mam7be1wl" path="res://b3gd/chart_player/chart_loader.gd" id="1_ov46q"]
+[ext_resource type="Script" uid="uid://cr3x8h58rufy1" path="res://b3gd/chart_player/event_player.gd" id="2_icpxj"]
+[ext_resource type="Script" uid="uid://bpt0v2hxb23lq" path="res://b3gd/chart_player/song_audio_player.gd" id="3_1fn8e"]
+[ext_resource type="Script" uid="uid://rypo2bh7qid7" path="res://b3gd/chart_player/note_manager.gd" id="4_uncx2"]
+
+[node name="ChartPlayerEssentials" type="Node" unique_id=1770028175]
+
+[node name="ChartLoader" type="Node" parent="." unique_id=1551771578]
+script = ExtResource("1_ov46q")
+
+[node name="EventPlayer" type="Node" parent="." unique_id=1688076366]
+script = ExtResource("2_icpxj")
+
+[node name="SongAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=982010574]
+script = ExtResource("3_1fn8e")
+
+[node name="NoteInputHandler" type="Node" parent="." unique_id=2034563382]
+script = ExtResource("4_uncx2")
+
+[connection signal="pre_init_events" from="EventPlayer" to="SongAudioPlayer" method="on_event_pre_init"]

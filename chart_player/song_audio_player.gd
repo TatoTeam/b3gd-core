@@ -4,6 +4,8 @@ static var instance: SongAudioPlayer
 
 signal beat_hit(beat: int)
 
+@export var end_scene_on_finish = true
+
 var bpm_events: Array[EventBPMChange] = []
 
 var paused = false
@@ -18,6 +20,10 @@ var song_position_seconds = 0.0:
 	set(value):
 		var previous_beat = song_position_beats
 		song_position_seconds = value
+		
+		if !is_inside_tree():
+			return
+		
 		var new_beat = song_position_beats
 		if floor(previous_beat) != floor(new_beat):
 			beat_hit.emit(floor(new_beat))
@@ -106,6 +112,7 @@ func get_beat_from_seconds(seconds: float):
 
 func _init() -> void:
 	instance = self
+	finished.connect(on_finished)
 
 func _ready() -> void:
 	add_child(scrub_timer)
@@ -166,7 +173,10 @@ func track_seek(new_position: float, paused_scrub_time:float = 0):
 		play(_paused_position)
 
 func on_finished() -> void:
-	force_sync = true
+	if end_scene_on_finish:
+		SceneQueue.end_scene()
+	else:
+		force_sync = true
 
 func on_event_pre_init() -> void:
 	bpm_events = []

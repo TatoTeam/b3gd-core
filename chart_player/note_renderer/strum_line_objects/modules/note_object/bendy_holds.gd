@@ -3,6 +3,7 @@ class_name NoteObjectBendyHolds extends MeshInstance3D
 @onready var parent: NoteObject = get_parent()
 
 @export var width := 0.3
+@export var extra_uv_height := 0.0
 @export var hold_points_per_second := 16.0
 @export var hold_material: Material
 @export var rotate_towards_next_sample := true
