@@ -41,4 +41,7 @@ func modifier(last_output: NoteSampler.SampleOutputData, sample_input_data: Note
 	var column_position = (column - (float(column_count - 1) / 2)) * column_spacing
 	new_output.transform = new_output.transform.translated(Vector3(column_position, 0, 0))
 	
+	new_output.custom_data.set("column", column)
+	new_output.custom_data.set("column_count", column_count)
+	
 	return new_output

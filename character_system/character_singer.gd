@@ -5,8 +5,12 @@ class_name CharacterSinger
 
 @export_subgroup("Animation Info")
 @export var column_anim_names: Array[String] = ["left", "down", "up", "right"]
+@export var ignore_sing: bool = false
 @export var sing_prefix: String = "sing_"
+
+@export var ignore_miss: bool = false
 @export var miss_prefix: String = "miss_"
+
 @export var extra_prefix: String = ""
 @export_subgroup("Playback Info")
 @export var note_press_sing_time := 4.0
@@ -28,6 +32,9 @@ func _ready() -> void:
 		i += 1
 
 func note_pressed(note: Note, receptor: int):
+	if ignore_sing:
+		return
+	
 	time_from_cancel = note_press_sing_time
 	
 	if note.note_state == Note.NoteState.NOTE_STARTED:
@@ -56,7 +63,10 @@ func cancel_column_animation(force: bool, column: int = 0, prefix: String = sing
 	sing_finished.emit()
 
 func note_missed(note: Note, receptor: int):
-	miss_player.play()
+	if ignore_miss:
+		return
+	if miss_player != null:
+		miss_player.play()
 	play_column_animation(receptor, miss_prefix, extra_prefix)
 
 func _process(delta: float) -> void:
