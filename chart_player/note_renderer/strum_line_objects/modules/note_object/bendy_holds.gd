@@ -72,8 +72,6 @@ func note_updated() -> void:
 			var distance = samples[i - 1].transform.origin.distance_to(samples[i].transform.origin)
 			sample_distance.append(sample_distance[i - 1] + distance)
 	
-	
-	
 	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, hold_material)
 	
 	var last_left: Vector3

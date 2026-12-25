@@ -11,7 +11,7 @@ class_name CharacterSinger
 @export var ignore_miss: bool = false
 @export var miss_prefix: String = "miss_"
 
-@export var extra_prefix: String = ""
+@export var temp_prefix: String = ""
 @export_subgroup("Playback Info")
 @export var note_press_sing_time := 4.0
 @export var hold_complete_sing_time := 0.15
@@ -42,32 +42,31 @@ func note_pressed(note: Note, receptor: int):
 	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
 		return
 	
-	play_column_animation(receptor, sing_prefix, extra_prefix)
+	play_column_animation(receptor, sing_prefix, temp_prefix)
 	
 	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
 		time_from_cancel = hold_complete_sing_time
 
-func play_column_animation(column: int, prefix: String, try_prefix: String):
-	var anim_name = prefix + column_anim_names[column]
-	
-	if try_prefix + anim_name in character_animator.get_animation_list():
-		character_animator.play(try_prefix + anim_name)
+func play_column_animation(column: int, prefix: String, try_prefix: String = ""):
+	if try_prefix != "" and try_prefix + column_anim_names[column] in character_animator.get_animation_list():
+		character_animator.play(try_prefix + column_anim_names[column])
 	else:
-		character_animator.play(anim_name)
+		character_animator.play(prefix + column_anim_names[column])
 
 func cancel_column_animation(force: bool, column: int = 0, prefix: String = sing_prefix):
 	var anim_name = prefix + column_anim_names[column]
 	if !force and !character_animator.get_current_animation().ends_with(anim_name):
 		return
+	temp_prefix = ""
 	character_animator.cancel()
 	sing_finished.emit()
 
-func note_missed(note: Note, receptor: int):
+func note_missed(_note: Note, receptor: int):
 	if ignore_miss:
 		return
 	if miss_player != null:
 		miss_player.play()
-	play_column_animation(receptor, miss_prefix, extra_prefix)
+	play_column_animation(receptor, miss_prefix)
 
 func _process(delta: float) -> void:
 	if time_from_cancel >= 0:

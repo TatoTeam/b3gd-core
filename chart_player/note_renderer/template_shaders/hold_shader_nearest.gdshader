@@ -3,13 +3,15 @@ render_mode unshaded, cull_disabled;
 
 uniform sampler2D texture_source: source_color, filter_nearest, repeat_enable;
 uniform ivec2 grid_size = ivec2(1, 1);
+instance uniform ivec2 instance_offset;
+
 uniform ivec2 tail_grid_space;
 uniform ivec2 hold_grid_space;
 uniform float uv_tail_height;
 uniform float uv_hold_height;
 
 vec2 get_grid_uv(vec2 uv, ivec2 grid_space) {
-	return ((mod(uv, vec2(1, 1)) + vec2(grid_space)) / vec2(grid_size));
+	return ((mod(uv, vec2(1, 1)) + vec2(grid_space) + vec2(instance_offset)) / vec2(grid_size));
 }
 
 void fragment() {

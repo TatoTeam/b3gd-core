@@ -5,8 +5,9 @@
 [ext_resource type="Script" uid="uid://bw443scubei54" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/column_rotation.gd" id="3_hy2ug"]
 [ext_resource type="Script" uid="uid://b1ml2ly4631h1" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/visibility.gd" id="4_jogah"]
 [ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskins/test_standard/noteskin.png" id="5_d5iwq"]
-[ext_resource type="Shader" uid="uid://cqvopi010mypb" path="res://b3gd/chart_player/noteskins/test_standard/hold_mat.gdshader" id="6_3mbi7"]
+[ext_resource type="Shader" uid="uid://cqvopi010mypb" path="res://b3gd/chart_player/note_renderer/template_shaders/hold_shader_nearest.gdshader" id="6_3mbi7"]
 [ext_resource type="Script" uid="uid://gxehiiefubo" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/bendy_holds.gd" id="7_bqrmu"]
+[ext_resource type="Script" uid="uid://7w1apthdnwyf" path="res://b3gd/chart_player/noteskins/test_standard/quant_shader_instance_var.gd" id="8_px1ap"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eknnj"]
 render_priority = 0
@@ -53,11 +54,16 @@ shadow_mesh = SubResource("ArrayMesh_4ngkm")
 [node name="Note" type="Node3D" unique_id=1931072008]
 script = ExtResource("1_krx6w")
 
-[node name="NoteObjectQuantFrame" type="Node" parent="." unique_id=1861199411 node_paths=PackedStringArray("set_frame_on")]
+[node name="QuantFrame" type="Node" parent="." unique_id=1861199411 node_paths=PackedStringArray("set_frame_on")]
 script = ExtResource("2_1nkch")
 set_frame_on = [NodePath("../Note")]
 frame_direction = 1
 quant_frame_list = Array[int]([2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+[node name="QuantShaderInstanceVar" type="Node" parent="." unique_id=225756769 node_paths=PackedStringArray("set_var_on")]
+script = ExtResource("8_px1ap")
+set_var_on = [NodePath("../Hold")]
+quant_var_offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0), Vector2i(8, 0)])
 
 [node name="NoteSkinColumnRotation" type="Node" parent="." unique_id=1165786832 node_paths=PackedStringArray("nodes_to_rotate")]
 script = ExtResource("3_hy2ug")

@@ -65,14 +65,17 @@ func handle_note(strum_line_id, receptor_id):
 	if receptor.notes.size() <= current_note_id + 1:
 		return
 	
-	var next_note = receptor.notes[current_note_id + 1]
+	var next_note: Note = receptor.notes[current_note_id + 1]
 	if next_note.time <= song_audio_player.song_position_seconds:
 		if !song_audio_player.paused:
-			#note_manager.note_press.emit(strum_line_id, receptor_id, next_note, 0.0)
-			
-			if strum_line_container.strumlines[strum_line_id].hitsounds && !hitsound_played[strum_line_id][receptor_id]:
+			if strum_line_container.strumlines[strum_line_id].hitsounds and !hitsound_played[strum_line_id][receptor_id]:
 				polyphonic_playback.play_stream(NOTE_CLICK)
 				hitsound_played[strum_line_id][receptor_id] = true
+			else:
+				next_note.note_state = Note.NoteState.NOTE_STARTED
+			
+			receptor.note_pressed.emit(next_note)
+			next_note.note_state = Note.NoteState.NOTE_ACTIVE
 		
 		if next_note.time + next_note.length <= song_audio_player.song_position_seconds:
 			hit_note_ids[strum_line_id][receptor_id] = current_note_id + 1

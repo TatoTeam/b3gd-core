@@ -59,3 +59,7 @@ func get_current_keybinds() -> Dictionary[String, Array]:
 	for action in InputMap.get_actions():
 		keybinds[action] = InputMap.action_get_events(action)
 	return keybinds
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		save_current_save_to_file()

@@ -87,16 +87,21 @@ func load_notes(ignore_past_notes: bool = false):
 	note_manager.strum_lines = chart_player.chart.strum_lines
 	
 	if ignore_past_notes:
-		ignore_past_notes()
+		set_past_notes_complete()
+	
+	for strum_line in chart_player.chart.strum_lines:
+		for receptor in strum_line.receptors:
+			for note in receptor.notes:
+				note.init()
 	
 	notes_loaded.emit()
 
-func ignore_past_notes():
+func set_past_notes_complete():
 	for strum_line in note_manager.strum_lines:
 		for receptor in strum_line.receptors:
 			for note in receptor.notes:
 				if note.time < song_audio_player.song_position_seconds:
-					note.note_state = Note.NoteState.NOTE_ACTIVE
+					note.note_state = Note.NoteState.NOTE_COMPLETE
 				else:
 					receptor.active_note_id = receptor.notes.find(note)
 					break
