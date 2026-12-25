@@ -26,7 +26,7 @@ var _held: bool:
 	get(): return Input.is_action_pressed(parent.action)
 
 var _note_distance: float:
-	get(): return time - SongAudioPlayer.instance.song_position_seconds
+	get(): return (time - SongAudioPlayer.instance.song_position_seconds) + SaveManager.current_save.offset
 
 func note_input_update() -> bool: # Returns true if the input was used, otherwise false
 	return cpu_input_check() if parent.parent.cpu else player_input_check()
