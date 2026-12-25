@@ -11,6 +11,7 @@ class_name CharacterSinger
 @export var ignore_miss: bool = false
 @export var miss_prefix: String = "miss_"
 
+@export var global_prefix: String = ""
 @export var temp_prefix: String = ""
 @export_subgroup("Playback Info")
 @export var note_press_sing_time := 4.0
@@ -42,7 +43,10 @@ func note_pressed(note: Note, receptor: int):
 	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
 		return
 	
-	play_column_animation(receptor, sing_prefix, temp_prefix)
+	if temp_prefix != "":
+		play_column_animation(receptor, sing_prefix, temp_prefix)
+	else:
+		play_column_animation(receptor, sing_prefix, global_prefix)
 	
 	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
 		time_from_cancel = hold_complete_sing_time

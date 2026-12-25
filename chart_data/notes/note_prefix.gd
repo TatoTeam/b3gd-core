@@ -17,7 +17,6 @@ func init() -> void:
 			connected_character_singers.append(source)
 		if source == self:
 			parent.note_pressed.disconnect(callable)
-	print(connected_character_singers)
 	
 	parent.note_pressed.connect(on_note_press)
 
