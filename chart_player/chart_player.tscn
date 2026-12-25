@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfywqgr404x2a"]
 
 [ext_resource type="PackedScene" uid="uid://ddppq0i6jkfg4" path="res://b3gd/chart_player/chart_player_essentials.tscn" id="2_5icij"]
+[ext_resource type="Script" uid="uid://bh7apmcyhq1ow" path="res://b3gd/subviewport_scale_override_stretch.gd" id="4_5icij"]
 [ext_resource type="Script" uid="uid://c0wyqx6e6hva4" path="res://b3gd/chart_player/countdown.gd" id="4_n4u7r"]
 [ext_resource type="Script" uid="uid://dgeiwlewjhd38" path="res://b3gd/chart_player/chart_editor_activate.gd" id="5_cmch3"]
 [ext_resource type="PackedScene" uid="uid://bvmvpqtul6k0m" path="res://b3gd/chart_player/note_renderer/strum_line_objects/strum_line_object.tscn" id="7_wento"]
@@ -31,6 +32,7 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 stretch = true
+script = ExtResource("4_5icij")
 
 [node name="StrumlinesSubViewport" type="SubViewport" parent="UI/Strumlines" unique_id=8042913]
 own_world_3d = true
@@ -64,7 +66,6 @@ metadata/_custom_type_script = "uid://cd8poex7f63c3"
 
 [node name="StrumLineSeperator" type="Node" parent="UI/NoteSampler" unique_id=263664569]
 script = ExtResource("11_yao2k")
-strum_line_offsets = Array[Vector2]([Vector2(0.25, 0.85), Vector2(0.75, 0.85)])
 
 [node name="NoteScroller" type="Node" parent="UI/NoteSampler" unique_id=1455479921]
 script = ExtResource("11_n4u7r")

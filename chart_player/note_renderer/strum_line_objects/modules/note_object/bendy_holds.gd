@@ -22,7 +22,15 @@ func note_updated() -> void:
 		return
 	
 	immediate_mesh.clear_surfaces()
-	var note: Note = get_parent().note
+	var note: Note = parent.note
+	
+	if parent.note_stick_on_note_started and note.note_state == Note.NoteState.NOTE_STARTED:
+		var old_parent = note.parent
+		note = note.duplicate()
+		note.parent = old_parent
+		var move_note_by = SongAudioPlayer.instance.song_position_seconds - note.time
+		note.time += move_note_by
+		note.length -= move_note_by
 	
 	if note.length <= 0:
 		hide()
