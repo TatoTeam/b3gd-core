@@ -39,6 +39,9 @@ func beat_hit(beat: int):
 		if playing_last_dance and !dance_over_last_dance:
 			return
 	
+	if character_singer != null and !character_singer.can_dance:
+		return
+	
 	dance()
 
 func dance():

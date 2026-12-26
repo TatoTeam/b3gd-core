@@ -21,13 +21,15 @@ func get_animation_length(_animation_name: String) -> float:
 	return frame_positions[-1]
 
 func get_current_animation() -> String:
+	if !animated_sprite.is_playing():
+		return ""
 	return animated_sprite.animation
 
 func pause():
 	animated_sprite.pause()
 
 func cancel():
-	animated_sprite.stop()
+	pause()
 
 func get_playback_position() -> float:
 	if animated_sprite.animation == "":

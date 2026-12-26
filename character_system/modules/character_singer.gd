@@ -14,8 +14,8 @@ class_name CharacterSinger
 @export var global_prefix: String = ""
 @export var temp_prefix: String = ""
 @export_subgroup("Playback Info")
-@export var note_press_sing_time := 4.0
-@export var hold_complete_sing_time := 0.15
+@export var note_press_sing_time := 0.35
+@export var hold_complete_sing_time := 0.05
 @export var miss_player: AudioStreamPlayer
 
 signal sing_finished
@@ -23,6 +23,7 @@ signal sing_finished
 @onready var character_animator: CharacterAnimator = get_parent()
 
 var time_from_cancel = -1.0
+var can_dance = true
 
 func _ready() -> void:
 	var strum_line = ChartPlayer.instance.chart.strum_lines[strum_line_id]
@@ -41,17 +42,16 @@ func note_pressed(note: Note, receptor: int):
 	if note.note_state == Note.NoteState.NOTE_STARTED:
 		return
 	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
+		time_from_cancel = hold_complete_sing_time
 		return
 	
 	if temp_prefix != "":
 		play_column_animation(receptor, sing_prefix, temp_prefix)
 	else:
 		play_column_animation(receptor, sing_prefix, global_prefix)
-	
-	if note.length_taken > 0 and note.note_state == Note.NoteState.NOTE_COMPLETE:
-		time_from_cancel = hold_complete_sing_time
 
 func play_column_animation(column: int, prefix: String, try_prefix: String = ""):
+	can_dance = false
 	if try_prefix != "" and try_prefix + column_anim_names[column] in character_animator.get_animation_list():
 		character_animator.play(try_prefix + column_anim_names[column])
 	else:
@@ -61,6 +61,7 @@ func cancel_column_animation(force: bool, column: int = 0, prefix: String = sing
 	var anim_name = prefix + column_anim_names[column]
 	if !force and !character_animator.get_current_animation().ends_with(anim_name):
 		return
+	can_dance = true
 	temp_prefix = ""
 	character_animator.cancel()
 	sing_finished.emit()
