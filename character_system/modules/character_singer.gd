@@ -69,6 +69,9 @@ func cancel_column_animation(force: bool, column: int = 0, prefix: String = sing
 func note_missed(_note: Note, receptor: int):
 	if ignore_miss:
 		return
+	
+	time_from_cancel = note_press_sing_time
+	
 	if miss_player != null:
 		miss_player.play()
 	play_column_animation(receptor, miss_prefix)
