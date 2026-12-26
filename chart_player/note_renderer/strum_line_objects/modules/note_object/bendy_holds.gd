@@ -7,6 +7,7 @@ class_name NoteObjectBendyHolds extends MeshInstance3D
 @export var hold_points_per_second := 16.0
 @export var hold_material: Material
 @export var rotate_towards_next_sample := true
+@export var modulate = Color.WHITE
 
 var immediate_mesh: ImmediateMesh
 
@@ -78,6 +79,7 @@ func note_updated() -> void:
 	var last_right: Vector3
 	var last_uv_left: Vector2
 	var last_uv_right: Vector2
+	var last_color: Color
 	var has_last := false
 	
 	for i in quality:
@@ -102,24 +104,27 @@ func note_updated() -> void:
 		var distance_from_end := (sample_distance[i] - sample_distance[-1]) * 0.5
 		var uv_left := Vector2(0, distance_from_end / width)
 		var uv_right := Vector2(1, distance_from_end / width)
+		var color = hold_info.modulate * modulate
 		
 		if has_last:
-			_add_vertex(immediate_mesh, last_left,  Vector3(1, 0, 0), last_uv_left)
-			_add_vertex(immediate_mesh, last_right, Vector3(1, 0, 0), last_uv_right)
-			_add_vertex(immediate_mesh, left,       Vector3(1, 0, 0), uv_left)
-			_add_vertex(immediate_mesh, left,       Vector3(1, 0, 0), uv_left)
-			_add_vertex(immediate_mesh, last_right, Vector3(1, 0, 0), last_uv_right)
-			_add_vertex(immediate_mesh, right,      Vector3(1, 0, 0), uv_right)
+			_add_vertex(immediate_mesh, last_left,  Vector3(1, 0, 0), last_uv_left, last_color)
+			_add_vertex(immediate_mesh, last_right, Vector3(1, 0, 0), last_uv_right, last_color)
+			_add_vertex(immediate_mesh, left,       Vector3(1, 0, 0), uv_left, color)
+			_add_vertex(immediate_mesh, left,       Vector3(1, 0, 0), uv_left, color)
+			_add_vertex(immediate_mesh, last_right, Vector3(1, 0, 0), last_uv_right, last_color)
+			_add_vertex(immediate_mesh, right,      Vector3(1, 0, 0), uv_right, color)
 		
 		last_left = left
 		last_right = right
 		last_uv_left = uv_left
 		last_uv_right = uv_right
+		last_color = color
 		has_last = true
 		
 	immediate_mesh.surface_end()
 
-func _add_vertex(p_mesh: ImmediateMesh, pos: Vector3, normal: Vector3, uv: Vector2) -> void:
+func _add_vertex(p_mesh: ImmediateMesh, pos: Vector3, normal: Vector3, uv: Vector2, color: Color) -> void:
 	p_mesh.surface_set_normal(normal)
 	p_mesh.surface_set_uv(uv)
+	p_mesh.surface_set_color(color)
 	p_mesh.surface_add_vertex(pos)

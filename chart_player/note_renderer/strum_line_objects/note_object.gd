@@ -5,6 +5,8 @@ var note: Note
 @onready var note_sprite = $Note
 @onready var strum_line_id = ChartPlayer.instance.chart.strum_lines.find(note.parent.parent)
 @onready var receptor_id = ChartPlayer.instance.chart.strum_lines[strum_line_id].receptors.find(note.parent)
+@onready var note_sample_info: NoteSampler.SampleOutputData = null
+
 @export var note_stick_on_note_started = true
 
 signal note_updated
@@ -29,6 +31,6 @@ func update_note() -> void:
 		strum_line_id,
 		receptor_id,
 	)
-	var note_info := NoteSampler.instance.sample_point(sample_input_data)
-	global_transform = note_info.transform
+	note_sample_info = NoteSampler.instance.sample_point(sample_input_data)
+	global_transform = note_sample_info.transform
 	note_updated.emit()

@@ -356,4 +356,6 @@ frame = 1
 libraries/ = SubResource("AnimationLibrary_yao2k")
 autoplay = &"idle"
 
+[node name="Node" type="Node" parent="." unique_id=1571536922]
+
 [connection signal="initialised" from="." to="ReceptorObjectAnimator" method="_on_receptor_initialised"]

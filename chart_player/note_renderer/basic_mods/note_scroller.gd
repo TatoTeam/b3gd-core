@@ -17,6 +17,5 @@ func modifier(last_output: NoteSampler.SampleOutputData, sample_input_data: Note
 			
 			new_output.transform = new_output.transform.translated(Vector3(0, -note_y * scroll_speed, 0))
 			
-			
 	
 	return new_output

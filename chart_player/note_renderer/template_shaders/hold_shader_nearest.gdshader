@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled;
+render_mode unshaded, cull_disabled, depth_draw_always;
 
 uniform sampler2D texture_source: source_color, filter_nearest, repeat_enable;
 uniform ivec2 grid_size = ivec2(1, 1);
@@ -26,7 +26,6 @@ void fragment() {
 	}
 	
 	vec4 result = texture(texture_source, final_uv);
-	ALBEDO = result.rgb;
-	ALPHA = result.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	ALBEDO = result.rgb * COLOR.rgb;
+	ALPHA = result.a * COLOR.a;
 }

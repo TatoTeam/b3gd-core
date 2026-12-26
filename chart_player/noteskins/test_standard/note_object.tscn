@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://b1ml2ly4631h1" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/visibility.gd" id="4_jogah"]
 [ext_resource type="Texture2D" uid="uid://dhh5fdadf5hpp" path="res://b3gd/chart_player/noteskins/test_standard/noteskin.png" id="5_d5iwq"]
 [ext_resource type="Shader" uid="uid://cqvopi010mypb" path="res://b3gd/chart_player/note_renderer/template_shaders/hold_shader_nearest.gdshader" id="6_3mbi7"]
+[ext_resource type="Script" uid="uid://b7237gl1eoecg" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/note_sprite_modulate.gd" id="6_8mfk1"]
 [ext_resource type="Script" uid="uid://gxehiiefubo" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/bendy_holds.gd" id="7_bqrmu"]
-[ext_resource type="Script" uid="uid://7w1apthdnwyf" path="res://b3gd/chart_player/noteskins/test_standard/quant_shader_instance_var.gd" id="8_px1ap"]
+[ext_resource type="Script" uid="uid://b78l0mmyifqea" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/note_object_miss_dim.gd" id="7_k5fcf"]
+[ext_resource type="Script" uid="uid://7w1apthdnwyf" path="res://b3gd/chart_player/note_renderer/strum_line_objects/modules/note_object/quant_shader_instance_var.gd" id="8_px1ap"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eknnj"]
 render_priority = 0
@@ -74,10 +76,20 @@ metadata/_custom_type_script = "uid://bw443scubei54"
 script = ExtResource("4_jogah")
 head = NodePath("../Note")
 
+[node name="NoteSkinSpriteModulate" type="Node" parent="." unique_id=530223032 node_paths=PackedStringArray("sprites_to_modulate")]
+script = ExtResource("6_8mfk1")
+sprites_to_modulate = [NodePath("../Note")]
+
+[node name="NoteMissDim" type="Node" parent="." unique_id=1715013006 node_paths=PackedStringArray("sprites_to_modulate")]
+script = ExtResource("7_k5fcf")
+sprites_to_modulate = [NodePath("../Hold"), NodePath("../Note")]
+dim_by = Color(0.3403393, 0.34033933, 0.3403393, 1)
+dim_speed = 1.7904987
+
 [node name="Note" type="Sprite3D" parent="." unique_id=2089016890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
-alpha_cut = 1
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("5_d5iwq")
 hframes = 11
 vframes = 3

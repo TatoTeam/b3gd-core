@@ -33,6 +33,8 @@ func apply_keybinds_from_current_save() -> void:
 		return
 	
 	for action in current_save.keybinds.keys():
+		if !InputMap.has_action(action):
+			InputMap.add_action(action)
 		InputMap.action_erase_events(action)
 		for event in current_save.keybinds[action]:
 			InputMap.action_add_event(action, event)
