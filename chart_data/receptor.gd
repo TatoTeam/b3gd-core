@@ -15,8 +15,11 @@ var parent: StrumLine:
 
 var _parent: WeakRef
 
+signal pre_note_pressed(note: Note)
 signal note_pressed(note: Note)
+signal pre_dummy_pressed()
 signal dummy_pressed()
+
 @warning_ignore("unused_signal")
 signal note_missed(note: Note)
 
@@ -48,8 +51,10 @@ func update_last_press(note: Note, dummy: bool, ignore_draw: bool):
 	last_press.dummy = dummy
 	last_press.ignore_draw = ignore_draw
 	if !dummy:
+		pre_note_pressed.emit(last_press.note)
 		note_pressed.emit(last_press.note)
 	else:
+		pre_dummy_pressed.emit()
 		dummy_pressed.emit()
 
 func sort_notes():

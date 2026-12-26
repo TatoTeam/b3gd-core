@@ -31,6 +31,9 @@ var _note_distance: float:
 func init():
 	pass
 
+func post_init():
+	pass
+
 func note_input_update() -> bool: # Returns true if the input was used, otherwise false
 	return cpu_input_check() if parent.parent.cpu else player_input_check()
 

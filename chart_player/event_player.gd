@@ -38,7 +38,7 @@ func init_events() -> void:
 	for event in events:
 		event.parent = self
 		event.init()
-
+	
 	last_played_event = -1
 	if _events_initialized:
 		var position_seconds = song_audio_player.song_position_seconds
@@ -48,6 +48,12 @@ func init_events() -> void:
 			last_played_event = i
 	
 	_events_initialized = true
+	
+	await get_tree().process_frame
+	
+	for event in events:
+		event.parent = self
+		event.post_init()
 
 func call_code_event(event_name: String, params: Array):
 	if code_event_functions.get(event_name) == null:

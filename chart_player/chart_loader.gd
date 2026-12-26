@@ -95,6 +95,12 @@ func load_notes(ignore_past_notes: bool = false):
 				note.init()
 	
 	notes_loaded.emit()
+	await get_tree().process_frame
+	
+	for strum_line in chart_player.chart.strum_lines:
+		for receptor in strum_line.receptors:
+			for note in receptor.notes:
+				note.post_init()
 
 func set_past_notes_complete():
 	for strum_line in note_manager.strum_lines:
