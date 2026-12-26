@@ -7,11 +7,10 @@ signal tracks_loaded()
 signal notes_loaded()
 signal events_loaded()
 
-@export_group("Node References")
-@export var chart_player: ChartPlayer
-@export var song_audio_player: SongAudioPlayer
-@export var note_manager: NoteInputHandler
-@export var event_player: Node
+@onready var chart_player: ChartPlayer = ChartPlayer.instance
+@onready var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance
+@onready var note_manager: NoteInputHandler = NoteInputHandler.instance
+@onready var event_player: EventPlayer = EventPlayer.instance
 
 func _init():
 	instance = self
@@ -76,6 +75,7 @@ func load_notes(ignore_past_notes: bool = false):
 			receptor.parent = strum_line
 			receptor.active_note_id = 0
 			receptor.last_press = Receptor.ReceptorInput.new()
+			receptor.action = "note_input_" + str(strum_line.receptors.size()) + "k" + str(strum_line.receptors.find(receptor))
 			receptor.sort_notes()
 			for note in receptor.notes:
 				note.time -= note.length_taken
@@ -86,20 +86,28 @@ func load_notes(ignore_past_notes: bool = false):
 	
 	note_manager.strum_lines = chart_player.chart.strum_lines
 	
-	for strum_line in note_manager.strum_lines:
-		strum_line.function = [note_manager.player_receptor_input, note_manager.cpu_receptor_input][int(strum_line.cpu)]
-	
 	if ignore_past_notes:
-		ignore_past_notes()
+		set_past_notes_complete()
+	
+	for strum_line in chart_player.chart.strum_lines:
+		for receptor in strum_line.receptors:
+			for note in receptor.notes:
+				note.init()
 	
 	notes_loaded.emit()
+	await get_tree().process_frame
+	
+	for strum_line in chart_player.chart.strum_lines:
+		for receptor in strum_line.receptors:
+			for note in receptor.notes:
+				note.post_init()
 
-func ignore_past_notes():
+func set_past_notes_complete():
 	for strum_line in note_manager.strum_lines:
 		for receptor in strum_line.receptors:
 			for note in receptor.notes:
 				if note.time < song_audio_player.song_position_seconds:
-					note.note_state = Note.NoteState.NOTE_ACTIVE
+					note.note_state = Note.NoteState.NOTE_COMPLETE
 				else:
 					receptor.active_note_id = receptor.notes.find(note)
 					break

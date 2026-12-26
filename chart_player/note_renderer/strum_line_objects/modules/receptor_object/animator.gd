@@ -1,4 +1,4 @@
-extends Node
+class_name ReceptorObjectAnimator extends Node
 
 @export var animation_player: AnimationPlayer
 

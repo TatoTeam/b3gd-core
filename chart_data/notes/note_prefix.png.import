@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhh5fdadf5hpp"
-path="res://.godot/imported/noteskin.png-787df6e60c4d117906afc5dc820c40f5.ctex"
+uid="uid://fqdjk4wjoxty"
+path="res://.godot/imported/note_prefix.png-e6da814ac881ecfa8be140403c2d4d7f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://b3gd/chart_player/noteskin.png"
-dest_files=["res://.godot/imported/noteskin.png-787df6e60c4d117906afc5dc820c40f5.ctex"]
+source_file="res://b3gd/chart_data/notes/note_prefix.png"
+dest_files=["res://.godot/imported/note_prefix.png-e6da814ac881ecfa8be140403c2d4d7f.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -40,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

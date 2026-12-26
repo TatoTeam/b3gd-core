@@ -1,11 +1,10 @@
-extends Node
-class_name ChartPlayer
+class_name ChartPlayer extends Node
 
 static var instance: ChartPlayer
 
 @export var chart: Chart
 
-@onready var ui = $UI
+@export var ui: CanvasLayer
 @onready var note_manager: NoteInputHandler = NoteInputHandler.instance
 @onready var song_audio_player: SongAudioPlayer = SongAudioPlayer.instance
 @onready var chart_loader: ChartLoader = ChartLoader.instance
@@ -41,6 +40,7 @@ func disable_editor() -> void:
 	chart_loader.load_events()
 	
 	note_manager.process_mode = Node.PROCESS_MODE_INHERIT
+	
 	ui.process_mode = Node.PROCESS_MODE_INHERIT
 	ui.visible = true
 	

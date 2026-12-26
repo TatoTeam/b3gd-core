@@ -13,15 +13,16 @@ class SampleInputData:
 		HOLD,
 		RECEPTOR,
 	}
+	var source: Object
 	var ref: Resource
 	
-	var last_output: SampleOutputData = SampleOutputData.new()
 	var sample_type: SampleType
 	var strum_line_owner_id: int = -1
 	var column: int = -1
 	var hold_position_seconds: float = 0.0 # in seconds (same as song_position_seconds)
 	
-	func _init(_ref: Resource, _sample_type: SampleType, _strum_line_owner_id: int = -1, _column: int = -1, _hold_position_seconds: float = 0.0):
+	func _init(_source: Object, _ref: Resource, _sample_type: SampleType, _strum_line_owner_id: int = -1, _column: int = -1, _hold_position_seconds: float = 0.0):
+		self.source = _source
 		self.ref = _ref
 		self.sample_type = _sample_type
 		self.strum_line_owner_id = _strum_line_owner_id
@@ -41,6 +42,5 @@ func _init() -> void:
 func sample_point(sample_input_data: SampleInputData) -> SampleOutputData:
 	var output := SampleOutputData.new()
 	for modifier in modifiers:
-		output = modifier.call(sample_input_data)
-		sample_input_data.last_output = output
+		output = modifier.call(output, sample_input_data)
 	return output

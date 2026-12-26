@@ -7,6 +7,9 @@ var parent: Node
 func init():
 	pass
 
+func post_init():
+	pass
+
 @warning_ignore("unused_parameter")
 func play(speed: float = 1.0):
 	pass

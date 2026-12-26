@@ -1,12 +1,11 @@
-extends Node
+class_name NoteObjectQuantFrame extends Node
 
 @export var set_frame_on: Array[Node] = []
 @export_enum("Set Frame", "Set Frame X", "Set Frame Y") var frame_direction = 0
 @onready var note_object:NoteObject = get_parent()
 @export var quant_frame_list: Array[int] = []
 
-
-func _on_note_note_updated() -> void:
+func _ready() -> void:
 	update_note_quant()
 
 func update_note_quant() -> void:

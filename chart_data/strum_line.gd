@@ -10,5 +10,3 @@ class_name StrumLine extends Resource
 
 ## If this is true, Input on this strumline is automatic
 @export var cpu: bool
-
-var function: Callable

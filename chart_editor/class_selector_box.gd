@@ -38,11 +38,13 @@ func does_script_extend_class(base_script: Script, p_class_script: Script) -> bo
 
 func get_script_icon(script: Script) -> Texture2D:
 	for entry in ProjectSettings.get_global_class_list():
-		if entry["path"] == script.resource_path:
-			var icon_path: String = entry["icon"]
-			if not icon_path.is_empty():
-				return load(icon_path) as Texture2D
-			
-			break
+		if entry["path"] != script.resource_path:
+			continue
+		
+		var icon_path: String = entry["icon"]
+		if not icon_path.is_empty():
+			return load(icon_path) as Texture2D
+		
+		break
 	
 	return null
