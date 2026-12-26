@@ -32,7 +32,7 @@ func modifier(last_output: NoteSampler.SampleOutputData, sample_input_data: Note
 	var column = sample_input_data.column
 	var column_count: int = 4
 	
-	match NoteSampler.SampleInputData.SampleType:
+	match sample_input_data.sample_type:
 		NoteSampler.SampleInputData.SampleType.NOTE, NoteSampler.SampleInputData.SampleType.HOLD:
 			var note: Note = sample_input_data.ref
 			column_count = note.parent.parent.receptors.size()
