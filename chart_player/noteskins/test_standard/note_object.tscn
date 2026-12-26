@@ -76,15 +76,15 @@ metadata/_custom_type_script = "uid://bw443scubei54"
 script = ExtResource("4_jogah")
 head = NodePath("../Note")
 
+[node name="NoteMissDim" type="Node" parent="." unique_id=1715013006 node_paths=PackedStringArray("sprites_to_modulate")]
+script = ExtResource("7_k5fcf")
+sprites_to_modulate = [NodePath("../Hold"), NodePath("../NoteSkinSpriteModulate")]
+dim_by = Color(0.3403393, 0.34033933, 0.3403393, 1)
+dim_speed = 1.7904987
+
 [node name="NoteSkinSpriteModulate" type="Node" parent="." unique_id=530223032 node_paths=PackedStringArray("sprites_to_modulate")]
 script = ExtResource("6_8mfk1")
 sprites_to_modulate = [NodePath("../Note")]
-
-[node name="NoteMissDim" type="Node" parent="." unique_id=1715013006 node_paths=PackedStringArray("sprites_to_modulate")]
-script = ExtResource("7_k5fcf")
-sprites_to_modulate = [NodePath("../Hold"), NodePath("../Note")]
-dim_by = Color(0.3403393, 0.34033933, 0.3403393, 1)
-dim_speed = 1.7904987
 
 [node name="Note" type="Sprite3D" parent="." unique_id=2089016890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
