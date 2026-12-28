@@ -173,6 +173,9 @@ func track_seek(new_position: float, paused_scrub_time:float = 0):
 		play(_paused_position)
 
 func on_finished() -> void:
+	if ChartPlayer.instance != null and ChartPlayer.instance.editor_active:
+		return
+	
 	if end_scene_on_finish:
 		SceneQueue.end_scene()
 	else:
