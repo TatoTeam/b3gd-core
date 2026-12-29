@@ -24,6 +24,7 @@ func init_notes() -> void:
 		note_object.note = note
 		notes.add_child(note_object)
 	
+	update_receptor()
 	update_notes()
 	initialised.emit()
 
