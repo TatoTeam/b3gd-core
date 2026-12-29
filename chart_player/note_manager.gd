@@ -15,7 +15,7 @@ var strum_lines: Array[StrumLine] = []
 func _init():
 	instance = self
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	for strum_line in strum_lines:
 		for receptor in strum_line.receptors:
 			var input_unused = receptor.active_note == null or !receptor.active_note.note_input_update()

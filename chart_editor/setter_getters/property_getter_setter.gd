@@ -7,6 +7,7 @@ class_name PropertyGetterSetter
 var resource: Resource
 
 func _process(_delta):
+	@warning_ignore("incompatible_ternary") # thats the point here
 	var target = resource if resource != null else node
 	var result = target.get_indexed(property_path)
 	
@@ -14,6 +15,7 @@ func _process(_delta):
 		set_incoming_value(result)
 
 func send_outgoing_value(value: Variant):
+	@warning_ignore("incompatible_ternary") # thats the point here
 	var target = resource if resource != null else node
 	var result = target.get_indexed(property_path)
 	ChartEditor.undo_redo.create_action("Edit Property: %s:%s" % [node.name, property_path])
