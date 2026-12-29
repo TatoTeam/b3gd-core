@@ -5,6 +5,9 @@ func _unhandled_input(event):
 	if event.is_action_pressed("editor_time_down") || event.is_action_pressed("editor_time_up"):
 		var time := 4.0 / ChartEditor.instance.settings.snapping
 		
+		if Input.is_action_pressed("editor_detail"):
+			time *= 16
+		
 		if event.is_action_pressed("editor_time_up"):
 			time *= -1
 		
