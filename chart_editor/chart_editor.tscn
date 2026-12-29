@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://d1cnb4hugwiyp" path="res://b3gd/chart_editor/setter_getters/property_getter_setter_checkbox.gd" id="20_tfe68"]
 [ext_resource type="Script" uid="uid://268y2nl6mtvo" path="res://b3gd/chart_editor/clipboard_buttons.gd" id="21_laud3"]
 [ext_resource type="Script" uid="uid://cgqshpkil63a5" path="res://b3gd/chart_editor/fake_note_manager.gd" id="23_5spb2"]
+[ext_resource type="Script" uid="uid://cm10u3w1h6coy" path="res://b3gd/chart_editor/snap.gd" id="28_05qb2"]
 [ext_resource type="Script" uid="uid://3ei1tuew0omj" path="res://b3gd/chart_editor/selection_dragger.gd" id="31_8v0hc"]
 
 [sub_resource type="Resource" id="Resource_5aops"]
@@ -672,21 +673,35 @@ layout_mode = 2
 text = "Snap:"
 horizontal_alignment = 2
 
-[node name="Snap" type="SpinBox" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer" unique_id=1637248586]
+[node name="HBoxContainer" type="HBoxContainer" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer" unique_id=2126420450]
+layout_mode = 2
+
+[node name="SnapDecrease" type="Button" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer" unique_id=576072140]
+layout_mode = 2
+text = " - "
+
+[node name="Snap" type="SpinBox" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer" unique_id=1637248586]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_horizontal = 3
 min_value = 1.0
 max_value = 256.0
-step = 0.0
 page = 1.0
 value = 8.0
+rounded = true
 custom_arrow_step = 1.0
+script = ExtResource("28_05qb2")
+snap_options = Array[int]([1, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64, 80, 96, 128, 160, 192])
 
-[node name="PropertyGetterSetterSpinBox" type="Node" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/Snap" unique_id=1988415271 node_paths=PackedStringArray("node")]
+[node name="PropertyGetterSetterSpinBox" type="Node" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer/Snap" unique_id=1988415271 node_paths=PackedStringArray("node")]
 script = ExtResource("10_qg7k1")
-node = NodePath("../../../../../../../../..")
+node = NodePath("../../../../../../../../../..")
 property_path = "settings:snapping"
 metadata/_custom_type_script = "uid://cxtpf0xof2gla"
+
+[node name="SnapIncrease" type="Button" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer" unique_id=1807185562]
+layout_mode = 2
+text = " + "
 
 [node name="FileSeperator" type="HSeparator" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox" unique_id=139084770]
 layout_mode = 2
@@ -835,3 +850,5 @@ stream = SubResource("AudioStreamPolyphonic_82mxf")
 [connection signal="pressed" from="UIContainer/RightBarScroll/RightBarContainer/ChartInfoPanel/Margin/VBox/ClipboardButtons/CopyButton" to="UIContainer/RightBarScroll/RightBarContainer/ChartInfoPanel/Margin/VBox/ClipboardButtons" method="_on_copy_button_pressed"]
 [connection signal="pressed" from="UIContainer/RightBarScroll/RightBarContainer/ChartInfoPanel/Margin/VBox/ClipboardButtons/PasteButton" to="UIContainer/RightBarScroll/RightBarContainer/ChartInfoPanel/Margin/VBox/ClipboardButtons" method="_on_paste_button_pressed"]
 [connection signal="item_selected" from="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/NoteClass" to="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer" method="_on_note_class_item_selected"]
+[connection signal="pressed" from="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer/SnapDecrease" to="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer/Snap" method="_on_snap_decrease_pressed"]
+[connection signal="pressed" from="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer/SnapIncrease" to="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer/Snap" method="_on_snap_increase_pressed"]
