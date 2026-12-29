@@ -601,7 +601,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 min_value = 1.0
 max_value = 10.0
-step = 0.5
+step = 0.1
 value = 1.0
 allow_greater = true
 
@@ -678,6 +678,7 @@ layout_mode = 2
 
 [node name="SnapDecrease" type="Button" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer" unique_id=576072140]
 layout_mode = 2
+focus_mode = 0
 text = " - "
 
 [node name="Snap" type="SpinBox" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer" unique_id=1637248586]
@@ -701,6 +702,7 @@ metadata/_custom_type_script = "uid://cxtpf0xof2gla"
 
 [node name="SnapIncrease" type="Button" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox/EditorFieldContainer/HBoxContainer" unique_id=1807185562]
 layout_mode = 2
+focus_mode = 0
 text = " + "
 
 [node name="FileSeperator" type="HSeparator" parent="UIContainer/RightBarScroll/RightBarContainer/EditorOptionsPanel/Margin/VBox" unique_id=139084770]
