@@ -26,6 +26,10 @@ func _enter_tree():
 	reference_name = true_reference_name
 	characters[reference_name] = self
 
+func _exit_tree() -> void:
+	if characters.find_key(self) != null:
+		characters.erase(characters.find_key(self))
+
 func play(_animation_name: String , _position: float = 0, _use_loop_points: bool = true):
 	current_animation_speed = 1.0
 
