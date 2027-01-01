@@ -26,6 +26,9 @@ var time_from_cancel = -1.0
 var can_dance = true
 
 func _ready() -> void:
+	if ChartPlayer.instance == null:
+		return
+	
 	var strum_line = ChartPlayer.instance.chart.strum_lines[strum_line_id]
 	var i = 0
 	for receptor:Receptor in strum_line.receptors:

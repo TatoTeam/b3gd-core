@@ -21,7 +21,8 @@ func _ready() -> void:
 	if character_singer != null:
 		character_singer.sing_finished.connect(sing_finished)
 	
-	SongAudioPlayer.instance.beat_hit.connect(beat_hit)
+	if SongAudioPlayer.instance != null:
+		SongAudioPlayer.instance.beat_hit.connect(beat_hit)
 
 func beat_hit(beat: int):
 	if beat % dance_every_x_beats != 0:
