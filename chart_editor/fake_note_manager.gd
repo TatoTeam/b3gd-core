@@ -58,6 +58,10 @@ func handle_note(strum_line_id, receptor_id):
 	
 	var current_note_id = hit_note_ids[strum_line_id][receptor_id]
 	
+	if receptor.notes.size() <= current_note_id:
+		hit_note_ids[strum_line_id][receptor_id] -= 1
+		return 
+	
 	if current_note_id >= 0 and !receptor.notes[current_note_id].time <= song_audio_player.song_position_seconds:
 		hit_note_ids[strum_line_id][receptor_id] -= 1
 		return
