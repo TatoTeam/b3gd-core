@@ -15,6 +15,14 @@ var strum_lines: Array[StrumLine] = []
 func _init():
 	instance = self
 
+func _ready() -> void:
+	var strum_line_id = 0
+	for strum_line in strum_lines:
+		for receptor in strum_line.receptors:
+			receptor.note_pressed.connect(note_pressed.bind(strum_line_id))
+			receptor.note_missed.connect(note_missed.bind(strum_line_id))
+		strum_line_id += 1
+
 func _process(_delta: float) -> void:
 	for strum_line in strum_lines:
 		for receptor in strum_line.receptors:
@@ -34,6 +42,12 @@ func _process(_delta: float) -> void:
 				if !receptor.last_press.ignore_draw and !Input.is_action_pressed(receptor.action):
 					if receptor.last_press.dummy:
 						receptor.update_last_press(null, true, true)
+
+func note_pressed(note: Note, strum_line_id: int):
+	mute_strumline(strum_line_id, false)
+
+func note_missed(note: Note, strum_line_id: int):
+	mute_strumline(strum_line_id, true)
 
 func mute_strumline(strum_line_id, mute):
 	var vocal_layer = chart_loader.vocal_layers[strum_line_id]
