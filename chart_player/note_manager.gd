@@ -43,12 +43,14 @@ func _process(_delta: float) -> void:
 					if receptor.last_press.dummy:
 						receptor.update_last_press(null, true, true)
 
-func note_pressed(note: Note, strum_line_id: int):
+func note_pressed(_note: Note, strum_line_id: int):
 	mute_strumline(strum_line_id, false)
 
-func note_missed(note: Note, strum_line_id: int):
+func note_missed(_note: Note, strum_line_id: int):
 	mute_strumline(strum_line_id, true)
 
 func mute_strumline(strum_line_id, mute):
+	if !chart_loader.vocal_layers.has(strum_line_id):
+		return
 	var vocal_layer = chart_loader.vocal_layers[strum_line_id]
 	song_audio_player.stream.set_sync_stream_volume(vocal_layer, -50 if mute else 0)
