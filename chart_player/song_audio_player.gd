@@ -177,7 +177,7 @@ func on_finished() -> void:
 		return
 	
 	if end_scene_on_finish:
-		SceneQueue.end_scene()
+		SceneQueue.instance.end_scene()
 	else:
 		force_sync = true
 

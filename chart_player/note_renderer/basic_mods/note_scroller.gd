@@ -12,7 +12,7 @@ func modifier(last_output: NoteSampler.SampleOutputData, sample_input_data: Note
 			note_y += sample_input_data.hold_position_seconds
 			
 			var scroll_speed = ChartPlayer.instance.chart.scroll_speed
-			if SaveManager.current_save.downscroll:
+			if SaveManager.instance.current_save.downscroll:
 				scroll_speed *= -1
 			
 			new_output.transform = new_output.transform.translated(Vector3(0, -note_y * scroll_speed, 0))

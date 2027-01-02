@@ -23,7 +23,7 @@ func modifier(last_output: NoteSampler.SampleOutputData, sample_input_data: Note
 	
 	var new_output = last_output
 	var strum_line_offset = strum_line_offsets[sample_input_data.strum_line_owner_id]
-	if SaveManager.current_save.downscroll:
+	if SaveManager.instance.current_save.downscroll:
 		strum_line_offset.y = 1.0 - strum_line_offset.y
 	
 	var strum_line_position = NoteSampler.instance.camera_view_size * (strum_line_offset - Vector2(0.5, 0.5))

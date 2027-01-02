@@ -1,8 +1,11 @@
-extends Node
+class_name SaveManager extends Node
+
+static var instance: SaveManager
 
 var current_save: SaveData
 
-func _ready() -> void:
+func _init() -> void:
+	instance = self
 	load_current_save_from_file()
 
 func save_current_save_to_file(file_path: String = "user://saves/save1.tres"):

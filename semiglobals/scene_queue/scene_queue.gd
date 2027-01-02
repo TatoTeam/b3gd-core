@@ -1,9 +1,14 @@
-extends Node
+class_name SceneQueue extends Node
+
+static var instance: SceneQueue
 
 ## List of resource paths!
 var scene_queue: Array[String] = []
 var index_in_scene_queue = -1
 var scene_on_queue_over: String = ""
+
+func _init() -> void:
+	instance = self
 
 func end_scene():
 	get_tree().change_scene_to_node(next_scene_in_queue())

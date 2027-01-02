@@ -26,7 +26,7 @@ var _held: bool:
 	get(): return Input.is_action_pressed(parent.action)
 
 var _note_distance: float:
-	get(): return (time - SongAudioPlayer.instance.song_position_seconds) + SaveManager.current_save.offset
+	get(): return (time - SongAudioPlayer.instance.song_position_seconds) + SaveManager.instance.current_save.offset
 
 func init():
 	pass

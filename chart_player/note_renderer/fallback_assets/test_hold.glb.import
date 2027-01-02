@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6b5kgwhog2v3"
-path="res://.godot/imported/test_hold.glb-6fdb0b719c74a9bb2926c41623bd8104.scn"
+path="res://.godot/imported/test_hold.glb-fcaa6d0fc4f05ef629492de6369b450d.scn"
 
 [deps]
 
-source_file="res://b3gd/test_hold.glb"
-dest_files=["res://.godot/imported/test_hold.glb-6fdb0b719c74a9bb2926c41623bd8104.scn"]
+source_file="res://b3gd/chart_player/note_renderer/fallback_assets/test_hold.glb"
+dest_files=["res://.godot/imported/test_hold.glb-fcaa6d0fc4f05ef629492de6369b450d.scn"]
 
 [params]
 
