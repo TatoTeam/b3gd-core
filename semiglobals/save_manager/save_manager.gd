@@ -19,7 +19,11 @@ func save_current_save_to_file(file_path: String = "user://saves/save1.tres"):
 
 func load_current_save_from_file(file_path: String = "user://saves/save1.tres"):
 	if FileAccess.file_exists(file_path):
-		load_save(load(file_path))
+		var file = load(file_path)
+		if file != null:
+			load_save(file)
+		else:
+			load_save(SaveData.new())
 	else:
 		load_save(SaveData.new())
 		save_current_save_to_file()
